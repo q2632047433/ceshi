@@ -1038,7 +1038,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SCALE — AI 实验室模拟器 2020–2030 · v0.4.31 测试版</title>
+<title>SCALE — AI 实验室模拟器 2020–2030 · v0.4.32 测试版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -2496,7 +2496,12 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
  #mktPane1 #bizCard .biz-tabs,#mktCapBody>.p3-tabs{display:none}
 }
 </style>
-</head>
+<style>
+.sx-cash-forecast{padding:6px 7px;margin:4px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:7px;font-size:10.5px;line-height:1.45;color:var(--dim)}
+.sx-cash-forecast[hidden]{display:none}
+.sx-cash-forecast strong,.sx-cash-forecast span{display:block}
+.sx-cash-forecast.low{border-color:var(--warn);color:var(--warn)}
+</style></head>
 <body>
 <script>
 /* ═══ 启动自检（放在最前面，独立于主脚本）═══
@@ -2582,7 +2587,7 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
 <div id="app">
   <header id="hud">
     <div class="hud-top">
-      <div class="hud-logo">SC<em>ale</em><span class="ver-badge" id="verBadge" title="点击查看更新日志" style="cursor:pointer">v0.4.31 · 测试版</span><span class="inf-badge" id="endlessBadge" style="display:none">∞ 无尽</span><span class="sb-badge" id="sandboxBadge" style="display:none" title="沙盒模式：无等待、无资金压力、无结局；剧情模式才有真实工期与破产">SANDBOX · 爽游</span></div>
+      <div class="hud-logo">SC<em>ale</em><span class="ver-badge" id="verBadge" title="点击查看更新日志" style="cursor:pointer">v0.4.32 · 测试版</span><span class="inf-badge" id="endlessBadge" style="display:none">∞ 无尽</span><span class="sb-badge" id="sandboxBadge" style="display:none" title="沙盒模式：无等待、无资金压力、无结局；剧情模式才有真实工期与破产">SANDBOX · 爽游</span></div>
       <div class="hud-date"><span class="k">日期</span><span class="v" id="hDate">—</span></div>
 <div class="hud-date" id="phaseGoal" title="当前阶段目标"></div>
       <div class="hud-right">
@@ -2615,7 +2620,7 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
             <div class="card sx-home-company">
               <h4>公司状态 <span class="tag" id="coNameTag">—</span></h4>
               <div class="kv"><span class="k">员工总数</span><span class="v" id="oStaff">—</span></div>
-              <div class="kv"><span class="k">月收入 / 月支出</span><span class="v" id="oRev">—</span></div>
+              <div class="kv"><span class="k">月收入 / 月支出</span><span class="v" id="oRev">—</span></div><div id="sxCashForecast" class="sx-cash-forecast" hidden></div>
               <details class="sx-compact-details" open><summary>公司报表</summary>
               <div class="kv"><span class="k">企业税 · 税率</span><span class="v" id="oTax">—</span></div>
               <div class="kv"><span class="k">行业声誉</span><span class="v" id="oRep">—</span></div>
@@ -5952,7 +5957,7 @@ if(!NAT||!NAT[nation])nation='cn';
     alloc:{res:0,data:0,safety:0},allocE:{eng:0,infra:0,biz:0},
     gpus:{},dataN:0,dataQ:1,dataEff:0,dC:(()=>{const o={};DCOMPS.forEach(x=>o[x.id]={v:0,q:x.q});o.web={v:300e8,q:.82};return o})(),exposure:0,poolLabel:0,labelCost:0,tech:new Set(['adamw','preNorm','ctx2k','sft'])   /* v0.4.24：开局带 SFT —— 否则 availRecipes() 为 0，训练面板配方区整块空白 */,
     run:null,fleet:[],flagship:null,modelsDone:0,exploded:0,totalRev:0,distCount:0,nvRisk:null,gpuQ:null,gpuHard:{},gpuBuy30:null,greyQ:null,greyBuy30:null,
-    news:[],evIdx:0,lastMonthDay:Math.floor(TL.day/30),lastWeekDay:Math.floor(TL.day/7),deadCash:0,over:false,trainCount:0,natFinDil:false,
+    news:[],evIdx:0,lastMonthDay:Math.floor(TL.day/30),openingOperatingDay:TL.day,lastWeekDay:Math.floor(TL.day/7),deadCash:0,over:false,trainCount:0,natFinDil:false,
     openFloor:0,openLog:[],hitLog:[],hitMul:1,hitUntil:null,coalition:null,leadD:0,acquired:[],fold:{},modalPause:false,speedBeforeModal:null,
     /* ── 对抗与暗面 ── */
     testAt:null,
@@ -13120,12 +13125,28 @@ function proposeBill(id){
 function taxRateNow(){const net=Math.max(0,fin(revMonth(),0)-fin(opexMonth(),0));return clamp(0.20+net/400,0.20,0.42)}
 function taxReliefMul(){try{const r=S.taxRelief;if(!r||!(num(r.level,0)>0))return 1;if(num(S.day,0)>num(r.until,0))return 1;return Math.max(0.4,1-num(r.level,0)*0.08)}catch(e){return 1}}
 function taxMonth(){const net=fin(revMonth(),0)-fin(opexMonth(),0);if(!(net>0))return 0;return fin(net*taxRateNow()*taxReliefMul(),0)}
+function openingBillFraction(state,boundary){
+ const start=state.openingOperatingDay;
+ return typeof start==='number'&&Number.isFinite(start)
+  ?clamp((boundary-start)/30,0,1):1;
+}
+function operatingBill(){
+ const boundary=Math.floor(num(S.day,0)/30)*30;
+ const share=openingBillFraction(S,boundary);
+ const rev=fin(revMonth(),0)*share,exp=S.sandbox?0:fin(opexMonth(),0)*share;
+ const tax=S.sandbox?0:fin(taxMonth(),0)*share;
+ if(!S.sandbox){
+  S.cash=fin(S.cash+rev-exp-tax,S.cash);
+  S.totalRev=fin(S.totalRev+rev,S.totalRev);
+  S.taxPaid=fin(num(S.taxPaid,0)+tax,0);
+ }
+ S.openingOperatingDay=null;
+ return rev;
+}
 function monthly(){
  // 与月收入同一批有效合同：本期末取消不影响本期回传，过期／已流失客户不产生收益。
  const earnedBDeals=S.bDeals.filter(bDealActive);
- const rev=fin(revMonth(),0),exp=S.sandbox?0:fin(opexMonth(),0);
- const tax=S.sandbox?0:taxMonth();
- if(!S.sandbox){S.cash=fin(S.cash+rev-exp-tax,S.cash);S.totalRev=fin(S.totalRev+rev,S.totalRev);S.taxPaid=fin(num(S.taxPaid,0)+tax,0)}
+ const settledRev=operatingBill();
  S.rp+=rpMonth();
  /* 2026-10 修复（测试发现）：原来是无条件 -1，开局 7 点 → 7 个月归零，
    而归零后「做大盘面（需 8/16/24）」「营销（需 15）」「标准之争投票」全部静默失效，
@@ -13172,6 +13193,7 @@ S.influence=Math.max(3,S.influence-1);
  if(!S.govEv.talk&&oldOf(sc)>=60&&S.influence>=20){S.govEv.talk=1;S.gov.trust+=15;govNews('受邀出席最高级别座谈',`${S.nation==='cn'?'部委':'内阁'}就 AI 发展听取 ${S.name} 汇报。信任 +15。`)}
  if(!S.govEv.rank1&&rankList()[0]&&rankList()[0].key==='me'&&oldOf(sc)>=70){S.govEv.rank1=1;S.gov.trust+=10;S.influence+=15;govNews('成为国家名片',`全球第一的模型长在了本国土地上——信任 +10，影响力 +15。`,1)}
  renderOps();renderOrg();renderBiz();renderRent();renderP3();renderResearch();
+ return settledRev;
 }
 function govNews(t,s,big){addNews('me',t,s,big);toast(t,'','blue')}
 function genOffers(){
@@ -13425,13 +13447,19 @@ function tick(){
   rivalTickWeek();
   if(S.p3tab===0)renderRivals();
  }
- if(Math.floor(S.day/30)>S.lastMonthDay){S.lastMonthDay=Math.floor(S.day/30);monthly();rivalTickMonth();dataExposureTick();benchBacklash();pledgeTick();stockTick();dumbTick();dataPolicyTick();societyTick();bizTick();synthTick();labelProduce();fineDebtTick();debtTick();advOrderTick();rivalIntentTick();stdTick();if(Math.floor(num(S.day,0)/30)%3===0)rivalLifeTick();/* 2026-10 修复：dcConstrainTick（限电/停摆/地缘）与 migrateTick（迁移完成）
+ if(Math.floor(S.day/30)>S.lastMonthDay){S.lastMonthDay=Math.floor(S.day/30);const settledRev=monthly();rivalTickMonth();dataExposureTick();benchBacklash();pledgeTick();stockTick();dumbTick();dataPolicyTick();societyTick();bizTick();synthTick();labelProduce();fineDebtTick();debtTick(settledRev);advOrderTick();rivalIntentTick();stdTick();if(Math.floor(num(S.day,0)/30)%3===0)rivalLifeTick();/* 2026-10 修复：dcConstrainTick（限电/停摆/地缘）与 migrateTick（迁移完成）
         此前只有定义、从未被调用 —— 等于这两个机制完全没生效。一并挂上自动存档。 */
  dcTick();dcConstrainTick();migrateTick();autoSaveTick();rivalMktTick();mktEventTick();rivalHitTick();coopTick();foundingTick(); /* 标注工工资改为进 opexMonth()，不再在这里单独暗扣（修复：重复扣款导致资金莫名变负） */}
 
  try{if(typeof worldTick==='function')worldTick(dt)}catch(e){}   /* [WORLD] 世界工业体系推进 */
 if(S.run)stepRun();
  tickRunCard();renderHUD();
+ settleCashShortfall();
+ // 资金归零后负债仍可能超限；按持续超限的经营天数计时。
+ if(checkDebtFailure(dt))return;
+ if(S.day>=END_DAY&&!S.endShown){S.endShown=true;gameOver(true,true)}
+}
+function settleCashShortfall(){
  if(!S.sandbox&&S.cash<0){
   /* ══ A 方案总兜底（2026-10 按 YG 要求）══
      现金永不为负：任何路径（全文件 49 处写 S.cash）把现金打成负数时，
@@ -13442,15 +13470,22 @@ if(S.run)stepRun();
   }
   const _gap=-num(S.cash,0);
   if(_gap>0){
-   S.cash=0;S.debt=fin(num(S.debt,0)+_gap,2);
-   addNews('wire','现金流缺口转负债',S.name+' 出现 $'+_gap.toFixed(1)+' 亿缺口，转为负债按月从收入扣缴（当前负债 $'+num(S.debt,0).toFixed(1)+' 亿）。',1);
-   toast('缺口转负债','$'+_gap.toFixed(1)+' 亿 · 按月从收入扣缴','warn');
-   askLiquidate(_gap);   /* 变卖资产必须先问玩家，不自动卖 */
+   const firstGap=!S.cashGapWarned;
+   S.cash=0;S.debt=fin(num(S.debt,0)+_gap,2);S.cashGapWarned=true;
+   if(firstGap){
+    // 保留玩家的速度选择，但不让几秒内跨过数月；玩家明确点开始才继续。
+    S.speedBeforeModal=null;
+    setSpeed(0);
+   }
+   addNews('wire','现金流缺口转负债',S.name+' 出现 $'+_gap.toFixed(2)+' 亿缺口，转为负债（当前负债 $'+num(S.debt,0).toFixed(2)+' 亿）。',1);
+   toast(firstGap?'现金不足 · 已暂停':'缺口转负债','$'+_gap.toFixed(2)+' 亿 · 未破产，可先调整开支或融资','warn');
+   if(firstGap)askLiquidate(_gap);   /* 仍需玩家明确同意才出售 */
+   renderHUD();
+   return firstGap;
   }
  }
- // 资金归零后负债仍可能超限；按持续超限的经营天数计时。
- if(checkDebtFailure(dt))return;
- if(S.day>=END_DAY&&!S.endShown){S.endShown=true;gameOver(true,true)}
+ if(num(S.cash,0)>0&&num(S.debt,0)<=0)S.cashGapWarned=false;
+ return false;
 }
 function checkDebtFailure(days){
  const debt=num(S.debt,0);
@@ -13539,13 +13574,15 @@ function reduceDebtBy(amount){
  S.cash=fin(Math.max(0,num(S.cash,0)-off),2);
 }
 /* 负债的月度扣缴（A 方案配套）：每月最多扣当月收入的 40% */
-function debtTick(){
- if(!S)return;
+function debtTick(settledRevenue){
+ if(!S||S.sandbox)return;
  const d=num(S.debt,0);if(d<=0)return;
- const pay=fin(Math.min(d,Math.max(1,num(revMonth(),0)*0.40)),2);
- S.debt=fin(d-pay,2);
- if(pay>0)S.cash=fin(num(S.cash,0)-pay,2);
- if(num(S.debt,0)<=0.01)S.debt=0;
+ const available=Math.max(0,num(S.cash,0));
+ const revenue=Math.max(0,num(settledRevenue,0));
+ const pay=fin(Math.min(d,available,revenue*0.4),0);
+ if(pay<=0)return;
+ S.debt=Math.max(0,fin(d-pay,0));
+ S.cash=Math.max(0,fin(available-pay,0));
 }
 function liquidateAssets(){
  /* 2026-10：返回 {ok,gain} —— 调用方要报告「回笼了多少」，只返回布尔读不到 gain */
@@ -13709,7 +13746,24 @@ function setHUDPhase(){
  el.title='点击查看全部阶段目标';
  el.onclick=function(){try{openPhasePanel()}catch(e){}};
 }
+function refreshCashForecast(){
+ const el=$('#sxCashForecast');if(!el||!S)return;
+ if(S.sandbox){el.hidden=true;return;}
+ const current=num(S.day,0),next=(Math.floor(current/30)+1)*30;
+ const fraction=openingBillFraction(S,next);
+ const cash=num(S.cash,0), debt=num(S.debt,0),rev=num(revMonth(),0)*fraction;
+ const net=rev-(num(opexMonth(),0)+num(taxMonth(),0))*fraction;
+ const estimate=cash+net,short=estimate<-.005;
+ const high=debt>50&&debt>num(revMonth(),0)*12;
+ const left=Math.max(0,Math.ceil(90-30*num(S.deadCash,0)));
+ const line='下次结算 '+fmtD(next)+' · '+(fraction<1?'首期按 '+Math.round(fraction*30)+' 天折算 · ':'')+'预计净额 '+(net<0?'−':'+')+'$'+Math.abs(net).toFixed(2)+' 亿';
+ const second=(short?'预计缺口 $'+(-estimate).toFixed(2)+' 亿':('预计结算后现金 $'+Math.max(0,estimate).toFixed(2)+' 亿'))
+  +(debt>0?' · 负债 $'+debt.toFixed(2)+' 亿':'')+(high?' · 连续超限剩 '+left+' 天':'');
+ el.hidden=false;el.classList.toggle('low',short||high);
+ setHTML(el,'<strong>'+line+'</strong><span>'+second+'</span>');
+}
 function renderHUD(){
+ refreshCashForecast();
  if(!document.body.classList.contains('sx-playing')){document.body.classList.add('sx-playing');const sxTheme=$('#btnTheme'),actions=$('.hud-right');if(sxTheme&&actions)actions.insertBefore(sxTheme,$('#btnSettings'));}
  $('#hDate').textContent=fmtD(S.day)+' · W'+Math.floor(S.day/7)+(S.day>=END_DAY?' ∞':'');
  const els=document.querySelectorAll('[data-hud="money"]');
@@ -13836,6 +13890,7 @@ try{
 /* ═══════════ 弹层与操作 ═══════════ */
 /* ═══ 更新日志（2026-10 新增）═══ */
 const CHANGELOG=[
+ {v:"v0.4.32",d:"2026-12-03",t:"开局结算与现金预警",items:["开局不足整月的经营收支按实际首期天数折算。","第一次现金断裂自动停表，不会把一次缺口当破产。","暂停时换倍速不再启动，负债偿还不额外突破可用现金。"]},
  {v:"v0.4.31",d:"2026-12-03",t:"手机任务页",items:["经略、研究、竞争和基建改用独立任务页，不再把详情接在下方。","建设点位按类型分页，报价与开工共用一个详情页。","市场增长、份额与动态分开。"]},
  {v:"v0.4.30",d:"2026-12-03",t:"手机首屏操作重排",items:["五页优先放可用操作，详情保留按需展开。","基建地图独立展开，扩容和目录移到前面。","选址后数量变化同步更新造价和工期。"]},
  {v:"v0.4.29",d:"2026-12-03",t:"手机布局与操作反馈",items:["手机底部弹层保留游戏背景，内页独立滚动。","主要资源常驻，底栏可回看最近操作。","修正电力合同说明与继续游戏的选档。"]},
@@ -15131,7 +15186,12 @@ $('#btnData').onclick=()=>{renderDataPacks();$('#dataModal').classList.add('on')
 /* 2026-10：#btnPower 已从 01 经略页移除（电力并入 05），这里保留兜底以防老存档页面上还有该元素。 */
 if($('#btnPower'))$('#btnPower').onclick=()=>{renderPowerModal();$('#powerModal').classList.add('on')};
 $('#trainFab').onclick=()=>openTrain();
-$$('#speedBox button').forEach(b=>b.onclick=()=>{setSpeed(+b.dataset.s);SFX.tap()});
+$$('#speedBox button').forEach(b=>b.onclick=()=>{
+ const rate=+b.dataset.s;if(!S||!SPEEDS.includes(rate))return;
+ if(num(S.speed,0)===0){S.speedWas=rate;setSpeed(0);}
+ else setSpeed(rate);
+ SFX.tap();
+});
 $('#btnFlow').onclick=toggleFlow;
 $('#btnRestart').onclick=()=>{if(confirm('返回标题页？未保存的进度不会保留。'))location.reload()};
 window.addEventListener('resize',()=>{if(S&&S.run)drawLoss()});
