@@ -1038,7 +1038,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SCALE — AI 实验室模拟器 2020–2030 · v0.4.30 测试版</title>
+<title>SCALE — AI 实验室模拟器 2020–2030 · v0.4.31 测试版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -2422,7 +2422,81 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
  .compact-research .ph{margin-bottom:8px}
  .compact-research #rpHint{margin:0;padding:4px 7px;line-height:1.1;letter-spacing:0}
 }
-</style></head>
+</style><style id="scale-workspace-css">
+.ws-bar,.ws-rival-hint{display:none}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape) and (pointer:coarse){
+ .ws-bar{position:sticky;z-index:12;top:0;display:flex;align-items:stretch;gap:4px;margin:0 0 8px;padding:5px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+ .ws-bar button{flex:1 1 0;min-width:0;min-height:36px;padding:3px 1px;border:1px solid var(--line2);border-radius:8px;font-size:11px;line-height:1.2;color:var(--dim);background:var(--panel)}
+ .ws-bar button.on{color:var(--acc);border-color:var(--acc);background:var(--acc-soft);font-weight:700}
+ .ws-home .ops-grid>div>.card{display:none}
+ .ws-home[data-ws-mode=work] .ops-grid>div>:is(.sx-home-actions,.sx-home-company,#runCard),
+ .ws-home[data-ws-mode=team] #orgCard,
+ .ws-home[data-ws-mode=model] :is(#flagCard,#productCard,#dataCard,#emergeCard),
+ .ws-home[data-ws-mode=money] .ops-grid>div>:is(.sx-home-company,#rentCard),
+ .ws-home[data-ws-mode=wire] .ops-grid>div>.sx-home-news{display:block}
+ .ws-home[data-ws-mode=work] .sx-home-company details{display:none}
+ .ws-home[data-ws-mode=money] .sx-home-company details>summary{display:none}
+ .ws-home[data-ws-mode=wire] .sx-home-news details>summary{display:none}
+ .ws-home[data-ws-mode=wire] .sx-home-news h4{display:block}
+ .ws-home .fold-bar{display:none}
+ .ws-home .sx-home-company .kv{padding-block:6px}
+ .compact-research #resTabs,.compact-rivals #p3tabs,
+ .compact-rivals #p3body>.p3-tabs{display:none}
+ .compact-research[data-ws-mode=ready] #resTree,
+ .compact-research:not([data-ws-mode=ready]) #sxResearchNow,
+ .compact-research:not([data-ws-mode=ready]) #queueCard{display:none!important}
+ .compact-rivals[data-ws-mode=rank] #p3body>:not(.rc-rival-summary,.scale-note,#rivalGrid,.rc-rival-more),
+ .compact-rivals[data-ws-mode=fronts] #p3body>:not(#rcFronts),
+ .compact-rivals[data-ws-mode=open] #p3body>:not(.ws-rival-pane),
+ .compact-rivals[data-ws-mode=events] #p3body>:not(.ws-rival-pane),
+ .compact-rivals[data-ws-mode=history] #p3body>:not([data-rc-fold=timeline]){display:none}
+ .compact-rivals[data-ws-mode=rank] #p3body>.rc-rival-summary{display:grid}
+ .compact-rivals[data-ws-mode=rank] #p3body>#rivalGrid{display:grid}
+ .compact-rivals[data-ws-mode=history] [data-rc-fold=timeline]>summary{display:none}
+ .compact-rivals[data-ws-mode=history] [data-rc-fold=timeline] h4.rc-rival-desktop{display:block!important}
+ .ws-rival-hint{display:flex;align-items:center;font-size:10px;color:var(--dim)}
+ #wdBody .ws-wd-nav{display:flex;gap:4px}
+ #wdBody .ws-wd-nav button{min-height:36px;padding:3px 1px;border-radius:8px}
+ #wdBody .ws-wd-power .wd-pwsum>.dc-act{display:flex}
+ #wdBody .ws-wd-power .mini-btn{min-height:38px;white-space:normal}
+ #wdBody .ws-wd-power #wsWdGen{margin-top:10px;width:100%}
+ .ws-inline-title{font-size:14px;margin:0 0 8px}
+ .ws-wd-back{min-height:40px;margin-bottom:7px}
+ .ws-wd-map-screen .wd-legend{margin-top:7px}
+ .ws-site-filter,.ws-site-paging{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:7px 0;font-size:12px;color:var(--dim)}
+ .ws-site-filter select{min-height:40px;max-width:72%;flex:1;border:1px solid var(--line2);border-radius:7px;background:var(--panel);color:var(--txt);padding:4px 7px}
+ .ws-site-paging .mini-btn{min-height:36px}
+ .ws-site-grid{display:grid;gap:5px}
+ .ws-site-tile{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;min-height:49px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--txt)}
+ .ws-site-tile>span:first-child{min-width:0}
+ .ws-site-tile b,.ws-site-tile small{display:block;line-height:1.35;overflow-wrap:anywhere}
+ .ws-site-tile b{font-size:12px}
+ .ws-site-tile small{font-size:10px;color:var(--dim)}
+ .ws-site-price{flex:none;white-space:nowrap;font-size:10px;color:var(--acc)}
+}
+
+</style>
+<style id="scale-workspaces-market">
+#sxMarketControls{display:contents}
+#sxMarketTasks{display:none}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape) and (pointer:coarse){
+ #sxMarketControls{display:block;position:sticky;top:0;z-index:12;isolation:isolate;background:var(--bg);margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+ #sxMarketControls #mktTabs{position:static;margin:0;padding:2px 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #sxMarketControls #mktTabs button{min-width:0;min-height:36px;padding-inline:2px}
+ #sxMarketTasks{display:block}
+ #sxMarketTasks .sx-mkt-task-group:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #sxMarketTasks button{min-height:34px;padding:3px 1px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--dim);font-size:11px}
+ #sxMarketTasks button[aria-pressed="true"]{background:var(--acc-soft);color:var(--acc);border-color:var(--acc);font-weight:700}
+ #mktPane0[data-mkt-workspace="0"] #mktShareCard,#mktPane0[data-mkt-workspace="0"] #mktRivalCard,#mktPane0[data-mkt-workspace="0"] #mktEvtCard,
+ #mktPane0[data-mkt-workspace="1"] #mktGrowCard,#mktPane0[data-mkt-workspace="1"] #mktRivalCard,#mktPane0[data-mkt-workspace="1"] #mktEvtCard,
+ #mktPane0[data-mkt-workspace="2"] #mktGrowCard,#mktPane0[data-mkt-workspace="2"] #mktShareCard{display:none}
+ #mktPane0 .sx-mkt-share-pager{margin-top:11px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px}
+ .sx-mkt-share-pager span{text-align:center;line-height:1.35;font-size:10.5px;color:var(--dim)}
+ .sx-mkt-share-pager button{padding:4px 6px;min-width:0;min-height:36px}
+ #mktPane1 #bizCard .biz-tabs,#mktCapBody>.p3-tabs{display:none}
+}
+</style>
+</head>
 <body>
 <script>
 /* ═══ 启动自检（放在最前面，独立于主脚本）═══
@@ -2508,7 +2582,7 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
 <div id="app">
   <header id="hud">
     <div class="hud-top">
-      <div class="hud-logo">SC<em>ale</em><span class="ver-badge" id="verBadge" title="点击查看更新日志" style="cursor:pointer">v0.4.30 · 测试版</span><span class="inf-badge" id="endlessBadge" style="display:none">∞ 无尽</span><span class="sb-badge" id="sandboxBadge" style="display:none" title="沙盒模式：无等待、无资金压力、无结局；剧情模式才有真实工期与破产">SANDBOX · 爽游</span></div>
+      <div class="hud-logo">SC<em>ale</em><span class="ver-badge" id="verBadge" title="点击查看更新日志" style="cursor:pointer">v0.4.31 · 测试版</span><span class="inf-badge" id="endlessBadge" style="display:none">∞ 无尽</span><span class="sb-badge" id="sandboxBadge" style="display:none" title="沙盒模式：无等待、无资金压力、无结局；剧情模式才有真实工期与破产">SANDBOX · 爽游</span></div>
       <div class="hud-date"><span class="k">日期</span><span class="v" id="hDate">—</span></div>
 <div class="hud-date" id="phaseGoal" title="当前阶段目标"></div>
       <div class="hud-right">
@@ -2533,8 +2607,9 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
   <main id="main">
     <div id="pages">
       <!-- ── 页1 经略 ── -->
-      <section class="page"><div class="page-inner">
+      <section class="page ws-home" data-ws-mode="work"><div class="page-inner">
         <div class="ph"><span class="no">01 / OVERVIEW</span><h2>经略</h2><span class="hint">1–5 切页 · 空格暂停</span></div>
+        <nav id="wsHomeBar" class="ws-bar" aria-label="当前页面任务"><button type="button" data-ws="work" class="on" aria-current="page">运营</button><button type="button" data-ws="team">团队</button><button type="button" data-ws="model">模型</button><button type="button" data-ws="money">账务</button><button type="button" data-ws="wire">新闻</button></nav>
         <div class="ops-grid">
           <div>
             <div class="card sx-home-company">
@@ -2626,9 +2701,10 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
 }
 </style>
 <!-- ── 页2 研究 ── -->
-      <section class="page compact-research"><div class="page-inner">
+      <section class="page compact-research" data-ws-mode="ready"><div class="page-inner">
         <div class="ph"><span class="no">02 / RESEARCH</span><h2>研究</h2><div id="routePanel"></div>
 <span id="techAllWrap"></span><span class="rp-badge" id="rpHint" title="RP 研究点：解锁技术树的唯一资源"><span class="rp-k">RP 研究点</span><span class="rp-v">0</span><span class="rp-d">+0.0 /月</span></span></div>
+        <nav id="wsResearchBar" class="ws-bar" aria-label="当前页面任务"><button type="button" data-ws="ready" class="on" aria-current="page">可研发</button><button type="button" data-ws="tree">技术树</button><button type="button" data-ws="frontier">前沿</button><button type="button" data-ws="lab">联合</button></nav>
         <div id="sxResearchNow" class="card"></div>
         <div id="resTabs"></div>
         <div id="queueCard" class="card" style="display:none"></div>
@@ -2643,8 +2719,9 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
       </div></section>
 
       <!-- ── 页3 竞争 / 资本 / 政府 ── -->
-      <section class="page compact-rivals"><div class="page-inner">
+      <section class="page compact-rivals" data-ws-mode="rank"><div class="page-inner">
         <div class="ph"><span class="no">03 / WORLD</span><h2>竞争</h2><span class="hint">每周更新 · 数据为公开报道推算</span></div>
+        <nav id="wsRivalBar" class="ws-bar" aria-label="当前页面任务"><button type="button" data-ws="rank" class="on" aria-current="page">排名</button><button type="button" data-ws="fronts">看我的战线</button><button type="button" data-ws="open">开源</button><button type="button" data-ws="events">动态</button><button type="button" data-ws="gov">政务</button><button type="button" data-ws="history">大事记</button></nav>
         <div class="p3-tabs" id="p3tabs">
           <button data-t="0" class="on">竞争格局</button>
           <button data-t="1">政府与影响力</button>
@@ -2656,12 +2733,31 @@ button.wd-sec{width:100%;text-align:left;color:inherit}
           <!-- ── 页4 市场 ── -->
       <section class="page"><div class="page-inner">
         <div class="ph sx-mkt-title"><span class="no">04 / MARKET</span><h2>市场</h2><span class="hint">份额 · 做大盘面 · 商业化 · 资本</span></div>
-        <div class="p3-tabs" id="mktTabs">
+        <div id="sxMarketControls">
+        <div class="p3-tabs" id="mktTabs" aria-label="市场主分区">
           <button data-t="0" class="on">市场盘面</button>
           <button data-t="1">商业化</button>
           <button data-t="2">资本与合作</button>
         </div>
-        <div id="mktPane0" class="sx-mkt-pane"><div class="kpi-strip" id="kpi0"></div>
+        <nav id="sxMarketTasks" aria-label="市场任务">
+          <div class="sx-mkt-task-group" data-mkt-group="0" aria-label="市场盘面">
+            <button type="button" data-mkt-sub="0" aria-pressed="true">增长</button>
+            <button type="button" data-mkt-sub="1" aria-pressed="false">份额</button>
+            <button type="button" data-mkt-sub="2" aria-pressed="false">动态</button>
+          </div>
+          <div class="sx-mkt-task-group" data-mkt-group="1" aria-label="商业化渠道" hidden>
+            <button type="button" data-mkt-sub="0" aria-pressed="true">API</button>
+            <button type="button" data-mkt-sub="1" aria-pressed="false">C 端订阅</button>
+            <button type="button" data-mkt-sub="2" aria-pressed="false">B 端企业</button>
+          </div>
+          <div class="sx-mkt-task-group" data-mkt-group="2" aria-label="资本任务" hidden>
+            <button type="button" data-mkt-sub="0" aria-pressed="true">融资</button>
+            <button type="button" data-mkt-sub="1" aria-pressed="false">对外投资</button>
+            <button type="button" data-mkt-sub="2" aria-pressed="false">产业合作</button>
+          </div>
+        </nav>
+        </div>
+        <div id="mktPane0" class="sx-mkt-pane" data-mkt-workspace="0"><div class="kpi-strip" id="kpi0"></div>
           <div id="mktShareCard" class="card"></div>
           <div id="mktGrowCard" class="card"></div>
           <div id="mktRivalCard" class="card"></div>
@@ -5600,6 +5696,8 @@ function guideEl(){
 }
 function guideTarget(sel,wrap){
  if(!sel)return null;
+ if(sxCompactPage()&&sel==='#orgCard')wsHomePick('team',false);
+ if(sxCompactPage()&&(sel==='#oStaff'||sel==='#btnInfra'))wsHomePick('work',false);
  if(sxCompactPage()&&sel==='.hud-res.in-page [data-hud="power"]')return document.querySelector('[data-sx-compact="power"]')?.closest('.sx-metric')||null;
  if(sxCompactPage()&&sel==='#hud')return document.querySelector('#sxMobileMetrics');
  let el=null;
@@ -5829,8 +5927,14 @@ function autoSaveTick(){
   if(!S||S.over||S.endless)return;
   const q=Math.floor(num(S.day,0)/SAVE_COOL);
   if(num(S.autoSaveQ,-1e9)===q)return;
+  const previous=S.autoSaveQ;
   S.autoSaveQ=q;
-  if(saveGame(SAVE_AUTO)){
+  if(!saveGame(SAVE_AUTO)){
+   // 存储失败不能把本季度标记成已成功写入，下一次月结算还可重试。
+   S.autoSaveQ=previous;
+   return;
+  }
+  {
    refreshContinueButton();
    if(!S.autoSavedTip){S.autoSavedTip=1;toast('已自动存档','每季度自动保存到「本局自动」','blue')}
   }
@@ -6512,6 +6616,31 @@ function myMktShare(){try{return clamp(num(mktShares().me,0),0,.95)}catch(e){ret
 /* 第 4 页的子页签（2026-10 按 YG 要求分组）：市场盘面 / 商业化 / 资本与合作 */
 const MKT_TABS=['市场盘面','商业化','资本与合作'];
 function mktTabIdx(){return clamp(Math.round(num(S&&S.mkttab,0)),0,MKT_TABS.length-1)}
+let sxMktWorkspace=0,sxMktSharePage=0;
+function sxMktScrollTop(){
+ if(!sxMktCompact())return;
+ const page=$('#mktTabs')?.closest('.page');
+ if(page)page.scrollTop=0;
+}
+function sxMktSyncTasks(t=mktTabIdx()){
+ const nav=$('#sxMarketTasks'),pane=$('#mktPane0');
+ if(pane)pane.dataset.mktWorkspace=sxMktWorkspace;
+ if(!nav)return;
+ const chosen=t===0?sxMktWorkspace:t===1?Math.round(num(S?.biztab,0)):Math.round(num(S?.ctab,0));
+ nav.querySelectorAll('[data-mkt-group]').forEach(group=>{
+  const kind=Number(group.dataset.mktGroup);
+  group.hidden=kind!==t||(kind===1&&!S?.flagship);
+  group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mktSub===chosen)));
+ });
+}
+function sxMktTaskSet(i){
+ if(!S||!sxMktCompact())return;
+ const t=mktTabIdx();i=clamp(Math.round(num(i,0)),0,2);
+ if(t===0){if(sxMktWorkspace===i)return;sxMktWorkspace=i;}
+ else if(t===1){if(!S.flagship||S.biztab===i)return;S.biztab=i;renderBiz();}
+ else{if(S.ctab===i)return;S.ctab=i;renderCapital();}
+ sxMktSyncTasks(t);sxMktScrollTop();try{SFX.tap()}catch(e){}
+}
 function mktTabSync(){
  const t=mktTabIdx();
  $$('#mktTabs button').forEach(function(b,i){b.classList.toggle('on',i===t);b.setAttribute('aria-pressed',String(i===t))});
@@ -6519,6 +6648,7 @@ function mktTabSync(){
   const el=document.getElementById('mktPane'+i);
   if(el)el.style.display=(i===t)?'':'none';
  }
+ sxMktSyncTasks(t);
  return t;
 }
 function sxMktCompact(){return window.matchMedia('(max-width:760px), (max-height:520px) and (orientation:landscape) and (pointer:coarse)').matches}
@@ -6527,8 +6657,8 @@ function mktTabSet(i){
  const prior=mktTabIdx();
  S.mkttab=clamp(Math.round(num(i,0)),0,MKT_TABS.length-1);
  mktTabSync();
- if(prior!==S.mkttab&&sxMktCompact()){const page=$('#mktTabs')?.closest('.page');if(page)page.scrollTop=0;}
  try{renderMarket()}catch(e){}
+ if(prior!==S.mkttab)sxMktScrollTop();
  try{SFX.tap()}catch(e){}
 }
 /* 市场页渲染（第 4 主页面）*/
@@ -6603,15 +6733,21 @@ function renderMarket(){
     '<div style="height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:2px"><i style="display:block;height:100%;width:'+clamp(pct,0,100)+'%;background:'+col+'"></i></div></div>';
   };
   const rivals=rows.filter(r=>!r.me);
+  const totalPages=Math.max(1,Math.ceil(rivals.length/3));
+  sxMktSharePage=clamp(sxMktSharePage,0,totalPages-1);
   const rest=rivals.slice(3);
-  const opened=sc.querySelector?.('.sx-mkt-rest')?.open;
+  const first=sxMktSharePage*3;
   let h='<h4>市场份额 <span class="tag">'+mktPct(ms.me)+'% · 对手 '+ms.n+' 家</span></h4>';
   h+='<div class="sx-mkt-share-expl" style="font-size:10.5px;color:var(--dim2);line-height:1.6;margin-bottom:8px">份额 = 模型能力<sup>1.6</sup> × 定价竞争力 × 品牌。对手每季都在成长 —— 你不变强，份额就会被一点点挤掉。</div>';
   h+='<div class="sx-mkt-desktop">'+top.map(rowHtml).join('')+'</div>';
-  h+='<div class="sx-mkt-mobile">'+[rows.find(r=>r.me),...rivals.slice(0,3)].map(rowHtml).join('');
-  if(rest.length)h+='<details class="sx-mkt-rest"'+(opened?' open':'')+'><summary>其他 '+rest.length+' 家 · '+mktPct(rest.reduce((a,r)=>a+r.v,0))+'%</summary>'+rest.map(rowHtml).join('')+'</details>';
+  h+='<div class="sx-mkt-mobile">'+[rows.find(r=>r.me),...rivals.slice(first,first+3)].map(rowHtml).join('');
+  if(totalPages>1){
+   h+='<div class="sx-mkt-share-pager"><button type="button" class="mini-btn dim" data-mkt-share="-1" '+(sxMktSharePage===0?'disabled':'')+'>上一组</button>';
+   h+='<span>对手 '+(first+1)+'–'+Math.min(first+3,rivals.length)+' / '+rivals.length+(sxMktSharePage===0?' · 其余合计 '+mktPct(rest.reduce((a,r)=>a+r.v,0))+'%':'')+'</span>';
+   h+='<button type="button" class="mini-btn dim" data-mkt-share="1" '+(sxMktSharePage===totalPages-1?'disabled':'')+'>下一组</button></div>';
+  }
   h+='</div>';
-  setHTML(sc,h);
+  if(sc._sxMktShareHTML!==h){setHTML(sc,h);sc._sxMktShareHTML=h;}
  }
  /* ── ② 做大盘面 ── */
  const gc=document.getElementById('mktGrowCard');
@@ -6883,7 +7019,16 @@ function cPot(){if(!S.flagship)return 0;const sc=dispScore(S.flagship),top=Math.
  const scO=Math.max(1,oldOf(sc)),topO=Math.max(scO,oldOf(top));
  const infB=1+clamp(num(S.influence,0)/420,0,1.25);   /* 影响力 → 公众触达：最多 +125% */
  return base*Math.pow(scO/topO,1.8)*clamp(Math.pow(24/Math.max(1,avgSubPrice()),1.3)*(1+clamp(num(S.rep,20)/200,0,.35)+clamp(num(S.influence,0)/600,0,.25)),.15,3.2)*(0.5+S.rep/130)*infB*(S.oss?1.12:1)*NAT[S.nation].c*fxv('mkt2',1)}
-function bRev(){const v=S.bDeals.filter(d=>d.on!==false).reduce((a,d)=>a+num(d&&d.fee,0),0)*num(fxv('apisus',1),1)*num(orgFx().rev,1);return fin(v,0)}
+function bDealActive(d){return !!(d&&d.on!==false&&num(d.left,0)>0)}
+function settleBDealMonth(earned){
+ for(const d of earned)if(num(d.data,0)>0)addComp('priv',num(d.data,0),1.06);
+ S.bDeals=S.bDeals.filter(d=>{
+  if(!d)return false;
+  d.left=Math.max(0,num(d.left,0)-1);
+  return d.left>0;
+ });
+}
+function bRev(){const v=S.bDeals.filter(bDealActive).reduce((a,d)=>a+num(d&&d.fee,0),0)*num(fxv('apisus',1),1)*num(orgFx().rev,1);return fin(v,0)}
 /* ══════════════════════════════════════════════════════════════
    B端：客户档案 · 好用程度（满意度）· 谈判
    ══════════════════════════════════════════════════════════════ */
@@ -6925,7 +7070,7 @@ function satTarget(d){
 function bTickSat(){
  const out=[];
  for(const d of S.bDeals){
-  if(d.on===false)continue;
+  if(!bDealActive(d))continue;
   const cur=clamp(num(d.sat,50),0,100);
   const t=satTarget(d);
   d.sat=clamp(num(cur+(t-cur)*.35+(Math.random()-.5)*2.4,50),0,100);
@@ -8755,7 +8900,7 @@ function tickRunCard(){
 /* ═══ UI 瘦身：把长卡片收起来（手机上"一屏一件事"） ═══
    S.fold[key] = 1 折叠 / 0 展开；默认折叠"看一次就够"的次要卡片。 */
 const FOLD_DEF={orgCard:0,emergeCard:1,rentCard:0,powerCard:0,dataCard:0};
-function foldOn(key){const f=S&&S.fold?S.fold:null;return f&&key in f?!!f[key]:(sxCompactPage()&&['orgCard','dataCard','rentCard'].includes(key)||!!FOLD_DEF[key])}
+function foldOn(key){if(sxCompactPage()&&['orgCard','dataCard','rentCard','emergeCard'].includes(key))return false;const f=S&&S.fold?S.fold:null;return f&&key in f?!!f[key]:(sxCompactPage()&&['orgCard','dataCard','rentCard'].includes(key)||!!FOLD_DEF[key])}
 function toggleFold(key){S.fold=S.fold||{};S.fold[key]=foldOn(key)?0:1;SFX.tap();renderAll()}
 /* ══════════════════════════════════════════════════════════════
    开局节奏：显卡不是下单就到、人不是招来就能打
@@ -9808,6 +9953,7 @@ function renderBiz(){
  let inner=`<h4>商业化 <span class="tag">MONETIZATION</span></h4>
  <div class="biz-tabs">${tabs.map((t,i)=>`<button class="${S.biztab===i?'on':''}" onclick="S.biztab=${i};SFX.tap();renderBiz()">${t}</button>`).join('')}</div>`;
  el.classList.toggle('sx-mkt-locked',!S.flagship);
+ sxMktSyncTasks();
  if(!S.flagship){el.innerHTML=inner+`<div class="empty-tip"><div class="big">发布模型后解锁商业化</div>API · 订阅 · 企业客户
  <div class="sx-mkt-mobile sx-mkt-first-cta"><button type="button" class="mini-btn" onclick="openTrain()">${S.run?.done&&(S.pendingResults||[]).length?'查看结果并发布':(S.run&&!S.run.done?'查看训练进度':'训练首个模型')}</button></div></div>`;return}
  const apiMoreOpen=el.querySelector?.('.sx-mkt-api-more')?.open;
@@ -10002,6 +10148,7 @@ if(t===0)renderTech();
 else if(t===1)renderFrontier();
 else renderLabs();
 sxRenderResearchNow(t);
+wsResearchSync(t);
 
 /* 基础设施独立页：只渲染 E 分支，不显示分组页签（分组页签是技术树的导航，这里用不上） */
 function renderInfraPage(){
@@ -10821,6 +10968,7 @@ function renderP3(){
  $$('#p3tabs button').forEach((b,i)=>b.classList.toggle('on',i===clamp(num(S.p3tab,0),0,1)));
  if(clamp(num(S.p3tab,0),0,1)===0)renderRivals();
  else renderGov();
+ wsRivalSync();
 }
 /* ══════════════════════════════════════════════════════════════
    斩首行动：干掉对手的领袖，或者他们的研究领头人
@@ -11795,7 +11943,7 @@ function renderRivals(){
   <div><span>我的排名</span><b>${meRank>0?'#'+meRank:'未上榜'}</b></div>
   <div><span>领先对手</span><b>${leadRival?leadRival.name:'暂无'}${leadRival?' · '+leadRival.cap+' 分':''}</b></div>
   <div><span>开源竞争压力</span><b>${openPressure()>.6?'偏高':'常态'}</b></div>
-  <button class="mini-btn dim" onclick="rcJump('rcFronts')">看我的战线</button>
+  <div class="ws-rival-hint">排名、对手与开源压力</div>
  </div><details class="rc-fold rc-rival-more" ${rcFoldAttrs('rival-metrics')}><summary>更多竞争指标</summary><div class="mkt-top">
   <div class="mkt-stat"><div class="k">你的排名</div><div class="v acc">${meRank>0?'#'+meRank:'未上榜'}</div></div>
   <div class="mkt-stat"><div class="k">开源地板</div><div class="v ${openPressure()>.6?'acc':''}">${Math.round(openFloor())}<small> 分</small></div></div>
@@ -11816,9 +11964,9 @@ function renderRivals(){
  <div class="rival-grid" id="rivalGrid"></div>
   <details class="card rc-fold" ${rcFoldAttrs('timeline')}><summary>行业大事记</summary><h4 class="rc-rival-desktop">行业大事记 <span class="tag">2022 — ${clamp(Math.max(2025,dateOf(S.day).getFullYear()),2025,2030)} · TIMELINE</span></h4><div class="timeline" id="timeline"></div></details>`;
  }else if(ct===1){
-  h+=openFrontHTML();
+  h+='<div class="ws-rival-pane">'+openFrontHTML()+'</div>';
  }else{
-  h+=rivalWarHTML();
+  h+='<div class="ws-rival-pane">'+rivalWarHTML()+'</div>';
   ;
  }
  h+='<div id="rcFronts">'+myFrontPanelHTML()+'</div>';   /* 竞争-B：四条战线总览 */
@@ -12482,6 +12630,7 @@ function renderSociety(){
   <div class="of-note">${s2.unrest>60?'动荡已经压不住了：监管随时会以"安全与就业"为由收紧审批并罚款。':(s2.trust>72?'公众信任处于高位：政策窗口对你敞开。':'自动化在缓慢推高失业率 —— 现在还只是社会新闻，几年后就是监管。')}</div>`;
 }
 function renderCapital(){
+ sxMktSyncTasks();
  const el=$('#mktCapBody');   /* 2026-10：已从第 3 页移到第 4 页 */
  const sc=S.flagship?S.flagship.score:0;
  /* 旧版融资档位表（天使 / A / B / C / 超级轮）已整体移除。
@@ -12972,6 +13121,8 @@ function taxRateNow(){const net=Math.max(0,fin(revMonth(),0)-fin(opexMonth(),0))
 function taxReliefMul(){try{const r=S.taxRelief;if(!r||!(num(r.level,0)>0))return 1;if(num(S.day,0)>num(r.until,0))return 1;return Math.max(0.4,1-num(r.level,0)*0.08)}catch(e){return 1}}
 function taxMonth(){const net=fin(revMonth(),0)-fin(opexMonth(),0);if(!(net>0))return 0;return fin(net*taxRateNow()*taxReliefMul(),0)}
 function monthly(){
+ // 与月收入同一批有效合同：本期末取消不影响本期回传，过期／已流失客户不产生收益。
+ const earnedBDeals=S.bDeals.filter(bDealActive);
  const rev=fin(revMonth(),0),exp=S.sandbox?0:fin(opexMonth(),0);
  const tax=S.sandbox?0:taxMonth();
  if(!S.sandbox){S.cash=fin(S.cash+rev-exp-tax,S.cash);S.totalRev=fin(S.totalRev+rev,S.totalRev);S.taxPaid=fin(num(S.taxPaid,0)+tax,0)}
@@ -12997,8 +13148,7 @@ S.influence=Math.max(3,S.influence-1);
  crisisTick();threatArmTick();   /* 补齐：总危机与安保强度这两个休眠机制 */
  /* 第四页社会影响的月度推进 socTickMonth() 已随模块移除 */
  coopOfferTick();   /* 新增：企业上门合作邀约（原版这块是空壳） */
- S.bDeals.forEach(d=>{if(num(d.data,0)>0)addComp('priv',num(d.data,0),1.06)});
- S.bDeals=S.bDeals.filter(d=>(d.left--)>0);
+ settleBDealMonth(earnedBDeals);
  /* 垂类联合开发已并入产业合作：研究点与数据回传改为按「已投产的垂类项目」结算 */
  const bd=b2bData();if(bd>0)addComp('human',4e8*bd,1.1);
  /* 新增：硬件产线抉择的持续代价 —— 涨价潮期间声誉与社会稳定被持续消耗 */
@@ -13686,6 +13836,7 @@ try{
 /* ═══════════ 弹层与操作 ═══════════ */
 /* ═══ 更新日志（2026-10 新增）═══ */
 const CHANGELOG=[
+ {v:"v0.4.31",d:"2026-12-03",t:"手机任务页",items:["经略、研究、竞争和基建改用独立任务页，不再把详情接在下方。","建设点位按类型分页，报价与开工共用一个详情页。","市场增长、份额与动态分开。"]},
  {v:"v0.4.30",d:"2026-12-03",t:"手机首屏操作重排",items:["五页优先放可用操作，详情保留按需展开。","基建地图独立展开，扩容和目录移到前面。","选址后数量变化同步更新造价和工期。"]},
  {v:"v0.4.29",d:"2026-12-03",t:"手机布局与操作反馈",items:["手机底部弹层保留游戏背景，内页独立滚动。","主要资源常驻，底栏可回看最近操作。","修正电力合同说明与继续游戏的选档。"]},
  {v:'v0.4.28',d:'2026-12-03',t:'电力扩容与界面交互优化',items:[
@@ -14756,6 +14907,51 @@ const PAGE_MAX=4;   /* 五页：经略 / 研究 / 竞争 / 市场 / 世界（202
    - 跳转期间锁住 fitScreen，避免自动校正和动画打架 */
 function sxCompactPage(){return matchMedia('(max-width:760px), (max-height:520px) and (orientation:landscape) and (pointer:coarse)').matches;}
 let sxCompactWas=null;
+let wsResearchMode='ready', wsRivalMode='rank';
+function wsBarMode(bar,mode,scroll){
+ const nav=document.getElementById(bar),page=nav?.closest('.page');
+ if(!page)return;
+ const before=page.dataset.wsMode;
+ page.dataset.wsMode=mode;
+ nav.querySelectorAll('button[data-ws]').forEach(b=>{
+  const on=b.dataset.ws===mode;b.classList.toggle('on',on);
+  if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ });
+ if(scroll&&mode!==before)page.scrollTop=0;
+}
+function wsHomePick(mode,scroll=true){
+ wsBarMode('wsHomeBar',mode,scroll);
+ if(sxCompactPage()&&mode==='wire'){const d=$('.sx-home-news details');if(d)d.open=true;}
+ if(sxCompactPage()&&mode==='money'){const d=$('.sx-home-company details');if(d)d.open=true;}
+}
+function wsResearchSync(t){
+ const mode=t===1?'frontier':t===2?'lab':wsResearchMode;
+ wsBarMode('wsResearchBar',mode,false);
+}
+function wsRivalSync(){
+ const expected=+S.p3tab===1?'gov':+S.cTab===1?'open':+S.cTab===2?'events':'rank';
+ const mode=expected==='rank'&&['fronts','history'].includes(wsRivalMode)?wsRivalMode:expected;
+ wsBarMode('wsRivalBar',mode,false);
+ if(mode==='history'&&sxCompactPage()){const d=$('#p3body [data-rc-fold=timeline]');if(d)d.open=true;}
+}
+function wsResetPage(button){const page=button.closest('.page');if(page)page.scrollTop=0;}
+function wsBindBars(){
+ ['wsHomeBar','wsResearchBar','wsRivalBar'].forEach(id=>{
+  const nav=document.getElementById(id);
+  nav?.addEventListener('click',e=>{
+   const b=e.target.closest('button[data-ws]');if(!b||!S)return;
+   const k=b.dataset.ws;
+   if(id==='wsHomeBar'){wsHomePick(k);return;}
+   if(id==='wsResearchBar'){
+    if(k==='ready'||k==='tree')wsResearchMode=k;
+    S.resTab=k==='frontier'?1:k==='lab'?2:0;renderResearch();wsResetPage(b);return;
+   }
+   wsRivalMode=k;S.p3tab=k==='gov'?1:0;S.cTab=k==='open'?1:k==='events'?2:0;
+   renderP3();wsResetPage(b);
+  });
+ });
+}
+wsBindBars();
 function sxSyncCompactDetails(){
  const now=sxCompactPage();
  if(now===sxCompactWas)return;
@@ -14883,6 +15079,15 @@ pagesEl.addEventListener('scroll',()=>{scheduleFit();const i=clamp(Math.round(pa
 $$('#pager button').forEach((b,i)=>{if(i===0)b.setAttribute('aria-current','page');b.onclick=()=>goPage(i)});
 $$('#p3tabs button').forEach((b,i)=>b.onclick=()=>{S.p3tab=i;SFX.tap();renderP3()});
 $$('#mktTabs button').forEach((b,i)=>b.onclick=()=>{mktTabSet(i)});
+$('#sxMarketTasks')?.addEventListener('click',e=>{
+ const b=e.target.closest?.('button[data-mkt-sub]');if(b)sxMktTaskSet(+b.dataset.mktSub);
+});
+$('#mktShareCard')?.addEventListener('click',e=>{
+ const b=e.target.closest?.('button[data-mkt-share]');
+ if(!b||b.disabled||!sxMktCompact())return;
+ sxMktSharePage=Math.max(0,sxMktSharePage+(+b.dataset.mktShare));renderMarket();
+ ($('#mktShareCard [data-mkt-share="'+b.dataset.mktShare+'"]:not(:disabled)')||$('#mktShareCard [data-mkt-share]:not(:disabled)'))?.focus({preventScroll:true});
+});
 function topGameModal(){
  return Array.from($$('.modal-mask.on')).reduce((top,m)=>
   !top||(+getComputedStyle(m).zIndex||0)>=(+getComputedStyle(top).zIndex||0)?m:top,null);
@@ -17370,7 +17575,28 @@ function renderWorld(){
  };
  let tabs=document.getElementById('wdTabs');
  if(tabs)Array.prototype.forEach.call(tabs.querySelectorAll('button'),function(btn){
-  btn.onclick=function(){let ww=WD();ww.tab=parseInt(btn.getAttribute('data-t'),10)||0;try{SFX.tap()}catch(e){}renderWorld()};
+  btn.onclick=function(){
+   const k=btn.getAttribute('data-t'),ww=WD();
+   if(sxCompactPage()){
+    wsInfra.section=k;wsInfra.showSite=false;
+    if(k!=='5')ww.tab=parseInt(k,10)||2;
+   }else ww.tab=parseInt(k,10)||1;
+   try{SFX.tap()}catch(e){}renderWorld();if(sxCompactPage())wsInfraTop();
+  };
+ });
+ const goGen=host.querySelector('#wsWdGen'),goPower=host.querySelector('#wsWdPowerBack');
+ if(goGen)goGen.onclick=()=>{wsInfra.section='gen';renderWorld();wsInfraTop()};
+ if(goPower)goPower.onclick=()=>{wsInfra.section='2';renderWorld();wsInfraTop()};
+ const back=host.querySelector('#wsWdBack');
+ if(back)back.onclick=()=>{
+  wsInfra.showSite=false;const y=wsInfra.backY;renderWorld();const pg=host.closest('.page');if(pg)pg.scrollTop=y;
+ };
+ const picker=host.querySelector('#wsWdKind');
+ if(picker)picker.onchange=()=>{
+  const key=picker.dataset.scope;wsInfra.kind[key]=picker.value;wsInfra.page[key]=0;renderWorld();wsInfraTop();host.querySelector('#wsWdKind')?.focus({preventScroll:true});
+ };
+ host.querySelectorAll('[data-ws-site-page]').forEach(b=>b.onclick=()=>{
+  wsInfra.page[b.dataset.scope]=Number(b.dataset.wsSitePage);renderWorld();wsInfraTop();
  });
  /* 事件统一在容器上用「捕获阶段」委派：
     SVG 标记与列表行都走同一条路径，且不依赖 SVG 子元素的事件冒泡实现差异。 */
@@ -17392,7 +17618,7 @@ function renderWorld(){
   let t=e.target;if(!t||!t.closest)return;
   let mk=t.closest('.wd-mk');if(mk){wdSelect(mk.getAttribute('data-site'));return}
   let open=t.closest('[data-open]');
-  if(open){e.stopPropagation();wdStartBuild(open.getAttribute('data-open'),1);return}
+  if(open){e.stopPropagation();const id=open.getAttribute('data-open');if(sxCompactPage())wdSelect(id);else wdStartBuild(id,1);return}
   let ln=t.closest('[data-lines]');
   if(ln){e.stopPropagation();wdSetLines(ln.getAttribute('data-lines'),parseInt(ln.getAttribute('data-d'),10)||1);return}
   if(t.id==='wdBuildOne'){
@@ -17417,14 +17643,40 @@ function renderWorld(){
 }
 function wdSelect(id){
  let w=WD();if(!w)return;
+ if(sxCompactPage()){
+  const pg=$('#wdBody')?.closest('.page');wsInfra.backY=pg?.scrollTop||0;w.sel=id;wsInfra.showSite=true;
+  try{SFX.tap()}catch(e){}renderWorld();wsInfraTop();$('#wsWdBack')?.focus({preventScroll:true});return;
+ }
  w.sel=(w.sel===id)?null:id;
  try{SFX.tap()}catch(e){}
  renderWorld();
  if(w.sel){let el=document.getElementById('wdDetail');if(el&&el.scrollIntoView)try{el.scrollIntoView({block:'nearest'})}catch(e){}}
 }
 let sxWorldMapOpen=false;
+const wsInfra={section:'2',showSite:false,backY:0,kind:{},page:{}};
+function wsInfraSection(w){return wsInfra.section||(['1','2','3','4'].includes(String(w.tab))?String(w.tab):'2');}
+function wsInfraTop(){const el=$('#wdBody');const pg=el?.closest('.page');if(pg)pg.scrollTop=0;}
+function wsInfraHTML(w){
+ const mode=wsInfraSection(w);
+ const req=fmtMW(powerCapMW())+' / '+fmtMW(powerNeedMW())+' MW';
+ const highlighted=mode==='gen'?'2':mode;
+ const tabs=[['2','供电'],['1','建设'],['3','资产'],['4','库存'],['5','地图']];
+ const nav='<nav id="wdTabs" class="ws-bar ws-wd-nav" aria-label="基建任务">'+tabs.map(([k,v])=>
+  '<button type="button" data-t="'+k+'" class="'+(k===highlighted?'on':'')+'"'+(k===highlighted?' aria-current="page"':'')+'>'+v+'</button>').join('')+'</nav>';
+ if(wsInfra.showSite&&w.sel&&wdSite(w.sel)){
+  return nav+'<div class="ws-wd-site"><button type="button" class="mini-btn dim ws-wd-back" id="wsWdBack">← 返回'+(mode==='5'?'地图':'列表')+'</button><div id="wdDetail">'+wdDetailHTML(w.sel)+'</div></div>';
+ }
+ if(mode==='1'||mode==='gen')return nav+'<div class="ws-wd-work"><h4 class="ws-inline-title">'+(mode==='gen'?'发电点位':'选址建设')+'</h4>'
+  +(mode==='gen'?'<button type="button" class="mini-btn dim" id="wsWdPowerBack">← 返回供电</button>':'')+'<div class="wd-list" id="wdList">'+wdSitesListHTML(mode==='gen')+'</div></div>';
+ if(mode==='5')return nav+'<div class="card ws-wd-map-screen"><h4>世界工业地图</h4>'+wdMapSVG()+'<div class="wd-legend">'+wdLegendHTML()+'</div><div class="wd-note">点地图标记查看点位、造价和开工条件。</div></div>';
+ if(mode==='3')return nav+'<div class="card"><h4>已建资产 <span class="tag">'+wdSumLine()+'</span></h4>'+wdBuiltListHTML()+'</div>';
+ if(mode==='4')return nav+'<div class="card"><h4>物料库存</h4>'+wdStockHTML()+'</div>'+wdSelfBarHTML();
+ return nav+'<div class="card ws-wd-power"><h4>集群供电 <span class="tag">'+req+'</span></h4><div id="wdPowerLive">'+powerSummaryHTML()+'</div>'
+  +'<button type="button" class="mini-btn dim" id="wsWdGen">查看可建发电点位 →</button></div><div class="card ws-wd-sources"><h4>自建电源</h4><div id="wdPowerSources">'+wdPowerSourcesHTML()+'</div></div>';
+}
 function wdPaneHTML(){
  let w=WD();
+ if(sxCompactPage())return wsInfraHTML(w);
  let tab=Math.round(num(w.tab,1));
  /* 2026-10：05 改为「基础设施建设」，电力相关全部并到本板块，电力作为第二个目录。 */
  /* 2026-10：电力成为第二目录后，电站类点位也归到这里（待选点位只留矿 / 材料 / 算力园区）。 */
@@ -17504,6 +17756,7 @@ function wdSitesListHTML(onlyPwr){
   if(!g){g={k:s.kind,list:[]};groups.push(g)}
   g.list.push(s);
  }
+ if(sxCompactPage())return wsInfraSiteList(groups,onlyPwr);
  /* 2026-10：按设施类型分组折叠 —— 组头可点击展开/收起（默认展开，78 个点位全开会很长）。 */
  let _w=WD();_w.fold=(_w.fold&&typeof _w.fold==='object')?_w.fold:{};
  for(let gi=0;gi<groups.length;gi++){
@@ -17527,6 +17780,22 @@ function wdSitesListHTML(onlyPwr){
     +'<button class="mini-btn'+(lines>=max?' dim':'')+'" data-open="'+s2.id+'"'+(lines>=max?' disabled style="opacity:.35"':'')+'>建 1 条 · $'+cost.toFixed(2)+'亿</button></div></div>';
   }
  }
+ return h;
+}
+function wsInfraSiteList(groups,power){
+ if(!groups.length)return '<div class="wd-empty">当前没有可建设的点位。</div>';
+ const scope=power?'power':'industry';
+ const group=groups.find(x=>x.k===wsInfra.kind[scope])||groups[0];
+ const size=5,pages=Math.max(1,Math.ceil(group.list.length/size));
+ const page=clamp(Math.round(num(wsInfra.page[scope],0)),0,pages-1);
+ const opts=groups.map(x=>'<option value="'+x.k+'"'+(x===group?' selected':'')+'>'+wdKindName(x.k)+'（'+x.list.length+'）</option>').join('');
+ let h='<div class="ws-site-filter"><label for="wsWdKind">设施类型</label><select id="wsWdKind" data-scope="'+scope+'">'+opts+'</select></div>';
+ if(pages>1){
+  const button=(n,label,disabled)=>'<button type="button" class="mini-btn dim" data-scope="'+scope+'" data-ws-site-page="'+n+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+  h+='<div class="ws-site-paging">'+button(page-1,'上一页',page===0)+'<span>第 '+(page+1)+' / '+pages+' 页</span>'+button(page+1,'下一页',page>=pages-1)+'</div>';
+ }
+ h+='<div class="ws-site-grid">'+group.list.slice(page*size,(page+1)*size).map(site=>
+  '<button type="button" data-open="'+site.id+'" class="ws-site-tile"><span><b>'+site.name+'</b><small>'+site.region+' · '+wdSiteTell(site)+'</small></span><span class="ws-site-price">'+(site.kind==='equip'?'仅查看':'$'+wdUnitCost(site.kind,site,1).toFixed(2)+' 亿')+' ›</span></button>').join('')+'</div>';
  return h;
 }
 function wdSiteTell(s){
