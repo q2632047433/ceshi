@@ -1038,7 +1038,7 @@
 <meta name="theme-color" content="#0a0a0b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SCALE — AI 实验室模拟器 2020–2030 · v0.4.28 测试版</title>
+<title>SCALE — AI 实验室模拟器 2020–2030 · v0.4.29 移动端测试版</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -2222,6 +2222,100 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:foc
 @media(prefers-reduced-motion:reduce){
  #pages{scroll-behavior:auto}.modal,.flash-up,.flash-dn{animation:none}
 }
+/* v0.4.29 | Mobile cockpit, scrollable partial sheets and on-screen action receipts. */
+.sx-icon{width:18px;height:18px;display:inline-block;flex:none;vertical-align:middle}
+#pager button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#pager button .sx-icon{width:15px;height:15px}
+#sxMobileMetrics,#sxFeedback{display:none}
+#sxFeedback[hidden],#sxFeedbackHistory[hidden]{display:none!important}
+.sx-dialog-result{display:none}
+.modal-h h3>.sx-icon{margin-right:7px;color:var(--acc)}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape) and (pointer:coarse){
+ :root{--sx-h:calc(100 * var(--vh,1vh));--sx-bottom:env(safe-area-inset-bottom,0px)}
+ @supports(height:100dvh){:root{--sx-h:100dvh}}
+ #hud{background:var(--panel);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ .hud-top{display:flex;flex-wrap:nowrap;column-gap:0}
+ .hud-logo{flex:none;padding:7px 7px;min-height:36px}
+ .hud-logo .ver-badge,.hud-logo .sb-badge,.hud-logo .inf-badge,#phaseGoal{display:none}
+ .hud-date{padding:6px 2px;flex:none}
+ .hud-date .v{font-size:10px;white-space:nowrap}
+ .hud-right{flex:1 1 auto;min-width:0;justify-content:flex-end;flex-wrap:wrap;gap:2px;padding:3px}
+ .hud-right .icon-btn,.hud-right #btnSave{width:32px;height:36px;min-width:0;padding:0;justify-content:center}
+ .hud-right .save-label{display:none}
+ .hud-right #btnTheme{position:static;inset:auto;margin:0;box-shadow:none;flex:none}
+ .hud-right #btnFlow{padding:4px 5px;min-height:36px;white-space:nowrap}
+ #speedBox{order:9}
+ #speedBox button{min-width:26px;padding:3px;min-height:34px}
+ #sxMobileMetrics{display:grid;grid-template-columns:.87fr .78fr 1fr 1.25fr 28px;position:relative;z-index:22;flex:0 0 auto;min-width:0;padding:4px max(6px,env(safe-area-inset-right)) 5px max(6px,env(safe-area-inset-left));background:var(--panel2);border-bottom:1px solid var(--line2)}
+ .sx-metric{display:flex;align-items:center;gap:4px;min-width:0;padding:0 5px;border-right:1px solid var(--line)}
+ .sx-metric:nth-child(4){border:0}
+ #sxMobileDetails{min-width:0;align-self:center}
+ #sxMobileDetails summary{list-style:none;min-height:28px;border:1px solid var(--line2);border-radius:8px;text-align:center;display:grid;place-items:center;line-height:1;color:var(--acc);cursor:pointer}
+ #sxMobileDetails summary::-webkit-details-marker{display:none}
+ .sx-details-panel{position:absolute;z-index:1;right:max(8px,env(safe-area-inset-right));top:calc(100% + 4px);padding:7px 10px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;box-shadow:var(--float-sh);min-width:172px;font-size:12px}
+ .sx-details-panel>span{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+ .sx-details-panel strong{color:var(--acc)}
+ 
+ .sx-metric .sx-icon{width:13px;height:13px;color:var(--acc)}
+ .sx-metric-copy{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+ .sx-metric-copy small{color:var(--dim);font-size:10px;white-space:nowrap}
+ .sx-metric-copy strong{font:600 11px/1.3 var(--font-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sx-metric-copy strong small{font-size:9px}
+ .sx-metric.sx-low strong,.sx-metric.sx-low .sx-icon{color:var(--warn)}
+ .hud-res.in-page{position:static;display:none}
+ #pagerBar{height:auto;min-height:calc(48px + var(--sx-bottom));gap:5px;padding:3px max(6px,env(safe-area-inset-right)) calc(3px + var(--sx-bottom)) max(6px,env(safe-area-inset-left))}
+ #pager{flex:1 1 auto;width:auto;max-width:none;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+ #pager button{gap:2px;flex-direction:column;min-height:42px;min-width:0;padding:2px 0;font-size:11px;white-space:nowrap}
+ #pager button .sx-icon{width:16px;height:16px}
+ #pagerHint{display:none}
+ #trainFab,#trainFab.busy{position:static;flex:0 0 63px;min-width:0;min-height:42px;padding:4px 3px;gap:2px;display:flex;flex-direction:column;justify-content:center;font-size:10px;line-height:1.15;text-align:center;border-radius:9px}
+ #trainFabTxt{white-space:normal;overflow-wrap:anywhere}
+ #trainFab svg{width:14px;height:14px}
+ .page-inner{padding-bottom:24px}
+ #sxFeedback{display:block;position:relative;flex:0 0 auto;min-width:0;z-index:41;background:var(--panel);border-top:1px solid var(--line2)}
+ #sxFeedbackButton{display:flex;align-items:center;gap:7px;width:100%;min-height:35px;text-align:left;padding:3px max(10px,env(safe-area-inset-right)) 3px max(10px,env(safe-area-inset-left));font-size:11.5px;color:var(--txt)}
+ #sxFeedbackButton .sx-icon,.sx-log-open{color:var(--acc);flex:none}
+ #sxFeedback[data-kind=warn] #sxFeedbackButton .sx-icon{color:var(--warn)}
+ #sxFeedbackLatest{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #sxFeedbackHistory{position:absolute;inset:auto max(8px,env(safe-area-inset-right)) calc(100% + 4px) max(8px,env(safe-area-inset-left));max-height:min(260px,42dvh);overflow:auto;overscroll-behavior:contain;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;box-shadow:var(--float-sh)}
+ .sx-log-heading{font-size:12px;font-weight:700;position:sticky;top:-8px;background:var(--panel2);padding:4px 0}
+ #sxFeedbackList{list-style:none;padding:0;margin:0;font-size:12px}
+ #sxFeedbackList li{padding:6px 2px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+ #sxFeedbackList strong,#sxFeedbackList span{display:block}
+ #sxFeedbackList span{color:var(--dim);margin-top:2px}
+ #sxFeedbackList li[data-kind=warn] strong{color:var(--warn)}
+ body.sx-playing #toasts{display:none}
+ .modal-mask{align-items:flex-end;justify-content:center;background:rgba(6,6,7,.48);backdrop-filter:none;padding:0 max(4px,env(safe-area-inset-right)) calc(4px + var(--sx-bottom)) max(4px,env(safe-area-inset-left))}
+ .modal-mask .modal{width:min(100%,690px);min-width:0;max-height:calc(var(--sx-h) * .69 - var(--sx-bottom));border-radius:17px 17px 10px 10px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+ .modal-mask .modal-h{top:0;flex-wrap:wrap;padding:2px 9px 2px 12px;gap:3px 6px;min-height:44px}
+ .modal-h h3{font-size:14px;min-width:0}
+ .modal-h .tag{font-size:9px;max-width:33%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .modal-x{width:44px;height:44px}
+ .modal-b{padding:10px 11px 16px}
+ .sx-dialog-result{display:block;flex:1 0 100%;min-width:0;padding:4px 6px;margin-bottom:3px;border-radius:5px;font-size:11px;line-height:1.35;background:var(--acc-soft);color:var(--txt);overflow-wrap:anywhere}
+ .sx-dialog-result[data-kind=warn]{color:var(--warn);background:var(--err-bg)}
+ .modal .mini-btn,.modal .btn-main,.modal .btn-ghost{min-height:38px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+ .modal .dc-act .mini-btn{min-width:0;padding-inline:6px}
+ .wd-ct,.wd-grid,.wd-colmap,.wd-colmain,.wd-coldetail{min-width:0}
+ .wd-map{overflow:auto}
+ #todoBar{max-height:34px;overflow:auto}
+ .guide-hole{box-shadow:0 0 0 9999px rgba(6,6,7,.49),0 0 0 2px var(--acc)}
+ .guide-tip{max-height:52dvh;overflow:auto}
+}
+@media(max-width:375px){
+ .hud-logo{padding-inline:4px}.hud-date .v{font-size:9px}
+ .hud-right .icon-btn,.hud-right #btnSave{width:26px}
+ #trainFab,#trainFab.busy{flex-basis:52px}
+ .sx-metric{padding-inline:3px;gap:3px}
+ .sx-metric-copy strong{font-size:10px}
+}
+@media(max-height:430px) and (orientation:landscape) and (pointer:coarse){
+ .modal-mask .modal{max-height:calc(var(--sx-h) * .75 - var(--sx-bottom))}
+ #sxMobileMetrics{padding-block:2px}
+ #pagerBar{min-height:calc(42px + var(--sx-bottom))}
+ #pager button,#trainFab,#trainFab.busy{min-height:35px}
+}
+
 </style>
 </head>
 <body>
@@ -2309,7 +2403,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:foc
 <div id="app">
   <header id="hud">
     <div class="hud-top">
-      <div class="hud-logo">SC<em>ale</em><span class="ver-badge" id="verBadge" title="点击查看更新日志" style="cursor:pointer">v0.4.28 · 测试版</span><span class="inf-badge" id="endlessBadge" style="display:none">∞ 无尽</span><span class="sb-badge" id="sandboxBadge" style="display:none" title="沙盒模式：无等待、无资金压力、无结局；剧情模式才有真实工期与破产">SANDBOX · 爽游</span></div>
+      <div class="hud-logo">SC<em>ale</em><span class="ver-badge" id="verBadge" title="点击查看更新日志" style="cursor:pointer">v0.4.29 · 测试版</span><span class="inf-badge" id="endlessBadge" style="display:none">∞ 无尽</span><span class="sb-badge" id="sandboxBadge" style="display:none" title="沙盒模式：无等待、无资金压力、无结局；剧情模式才有真实工期与破产">SANDBOX · 爽游</span></div>
       <div class="hud-date"><span class="k">日期</span><span class="v" id="hDate">—</span></div>
 <div class="hud-date" id="phaseGoal" title="当前阶段目标"></div>
       <div class="hud-right">
@@ -2329,7 +2423,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:foc
       </div>
     </div>
   </header>
-
+<div id="sxMobileMetrics" aria-label="实时资源"><div class="sx-metric"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4z M7 9h1m8 6h1 M14 12a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span class="sx-metric-copy"><small>资金</small><strong data-hud="money">—</strong></span></div><div class="sx-metric"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6h12v12H6z M9 9h6v6H9z M9 3v3m6-3v3 M9 18v3m6-3v3 M3 9h3m-3 6h3 M18 9h3m-3 6h3"/></svg><span class="sx-metric-copy"><small>计算卡</small><strong data-hud="gpu">—</strong></span></div><div class="sx-metric"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg><span class="sx-metric-copy"><small>供电</small><strong data-sx-compact="power">—</strong></span></div><div class="sx-metric"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7v10c0 2 3.6 4 8 4s8-2 8-4V7 M4 12c0 2 3.6 4 8 4s8-2 8-4 M20 7a8 4 0 11-16 0 8 4 0 0116 0z"/></svg><span class="sx-metric-copy"><small>数据池</small><strong data-hud="data">—</strong></span></div><details id="sxMobileDetails"><summary title="更多资源" aria-label="更多资源">···</summary><div class="sx-details-panel"><span>训练算力 <strong data-hud="flops">—</strong></span><span>推理算力 <strong data-hud="ops">—</strong></span><span>社会影响力 <strong data-hud="infl">—</strong></span></div></details></div>
 <div id="todoBar" class="todo-bar" style="display:none"></div>
   <main id="main">
     <div id="pages">
@@ -2451,21 +2545,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:foc
     </div>
   </main>
 
+  <aside id="sxFeedback" aria-label="操作反馈" hidden>
+ <section id="sxFeedbackHistory" aria-label="最近操作" hidden><p class="sx-log-heading">最近操作</p><ol id="sxFeedbackList"></ol></section>
+ <button id="sxFeedbackButton" type="button" aria-expanded="false" aria-controls="sxFeedbackHistory"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12 M8 12h12 M8 18h12 M4 6h.01 M4 12h.01 M4 18h.01"/></svg><span id="sxFeedbackLatest" role="status" aria-live="polite"></span><span class="sx-log-open">记录</span></button></aside>
   <nav id="pagerBar" aria-label="游戏主导航">
     <div id="pager">
-      <button data-p="0" class="on">01 · 经略</button>
-      <button data-p="1">02 · 研究</button>
-      <button data-p="2">03 · 竞争</button>
-      <button data-p="3">04 · 市场</button>
-      <button data-p="4">05 · 基建</button>
+      <button data-p="0" class="on" aria-label="经略"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></svg><span>经略</span></button>
+      <button data-p="1" aria-label="研究"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6 M10 3v6l-6 9a2 2 0 001.7 3h12.6a2 2 0 001.7-3l-6-9V3 M7 14h10"/></svg><span>研究</span></button>
+      <button data-p="2" aria-label="竞争"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16 M5 20v-7h4v7 M10 20V9h4v11 M15 20V4h4v16"/></svg><span>竞争</span></button>
+      <button data-p="3" aria-label="市场"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19h18 M4 15l5-5 4 3 6-8 M15 5h4v4"/></svg><span>市场</span></button>
+      <button data-p="4" aria-label="基建"><svg class="sx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V9l6 3V9l6 3V4h4l2 17z M7 16h1m3 0h1m4 0h1"/></svg><span>基建</span></button>
     </div>
     <span id="pagerHint">1–5 切页 · 支持横滑</span>
-  </nav>
-
   <button id="trainFab">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
     <span id="trainFabTxt">训练新模型</span>
   </button>
+  </nav>
 </div>
 
 <!-- 弹层 -->
@@ -2495,7 +2591,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex="0"]:foc
   <div class="modal-h"><h3 id="finTitle">融资谈判</h3><span class="tag" id="finTag">CAPITAL · NEGOTIATION</span><button class="modal-x" data-close>✕</button></div>
   <div class="modal-b" id="finBody"></div>
 </div></div>
-<div id="toasts"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
 <div id="bigEvent"><div class="be-box">
   <div class="be-date" id="beDate"></div>
   <div class="be-title" id="beTitle"></div>
@@ -2526,7 +2622,7 @@ const fmtP=n=>{if(!isFinite(n))return '—';return n>=1e15?(n/1e15).toFixed(n>=1
 /* 新增：上下文长度统一格式化 —— 「无限上下文」记为 ∞，永不出现 NaN / InfinityM */
 function fmtCtx(c){if(c===Infinity)return '∞';const v=num(c,NaN);if(!isFinite(v))return '—';if(v>=1073741824)return (v/1073741824).toFixed(v>=10737418240?0:1)+'G';if(v>=1048576)return (v/1048576).toFixed(v>=10485760?0:1)+'M';return (v/1024).toFixed(0)+'K'}
 function interp(K,d){let v=K[0][1];for(let i=1;i<K.length;i++){if(d>=K[i][0]){const a=K[i-1],b=K[i];v=a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0])}else break}return d>=K[K.length-1][0]?K[K.length-1][1]:v}
-function toast(t,s,cls){try{const el=document.createElement('div');el.className='toast '+(cls||'');el.innerHTML=`<div class="tt">${t}</div>${s?`<div class="ts">${s}</div>`:''}`;$('#toasts').appendChild(el);setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity=0;setTimeout(()=>el.remove(),400)},4600)}catch(e){}}
+function toast(t,s,cls){try{const el=document.createElement('div');el.className='toast '+(cls||'');el.innerHTML=`<div class="tt">${t}</div>${s?`<div class="ts">${s}</div>`:''}`;$('#toasts').appendChild(el);sxRecordFeedback(el.querySelector('.tt').textContent,el.querySelector('.ts')?.textContent||'',cls);setTimeout(()=>{el.style.transition='opacity .4s';el.style.opacity=0;setTimeout(()=>el.remove(),400)},4600)}catch(e){}}
 /* 首个脚本异常上报（避免无声失败） */
 let __errShown=false;
 window.addEventListener('error',ev=>{if(__errShown)return;__errShown=true;try{toast('脚本异常（已忽略）',String(ev&&ev.message||''),'warn')}catch(e){}});
@@ -5533,6 +5629,27 @@ function readSave(slot){
  }catch(e){ return null; }
 }
 function hasSave(slot){return !!readSave(slot)}
+function latestSaveSlot(){
+ let best=null, newest=-Infinity;
+ // 基于实际保存时间，而不是游戏内日期；新开的局也可能是最新存档。
+ for(const slot of [...SAVE_SLOTS,SAVE_AUTO]){
+  const saved=readSave(slot);
+  if(!saved)continue;
+  const ts=num(saved.meta&&saved.meta.ts,0);
+  if(best===null||ts>newest){best=slot;newest=ts}
+ }
+ return best;
+}
+function refreshContinueButton(){
+ const b=$('#btnContinue');if(b)b.style.display=latestSaveSlot()===null?'none':'';
+}
+function continueLatestGame(){
+ const slot=latestSaveSlot();
+ if(slot!==null)return loadGame(slot);
+ refreshContinueButton();
+ toast('没有可继续的存档','可以开始新游戏，或使用「读档」查看存档槽。','warn');
+ return false;
+}
 function deleteSave(slot){try{localStorage.removeItem(saveKey(slot));return true}catch(e){return false}}
 /* 读档：整体恢复 S → 修残缺 → 全量重绘（时间点就是存档那一刻）*/
 function loadGame(slot){
@@ -5575,6 +5692,7 @@ function autoSaveTick(){
   if(num(S.autoSaveQ,-1e9)===q)return;
   S.autoSaveQ=q;
   if(saveGame(SAVE_AUTO)){
+   refreshContinueButton();
    if(!S.autoSavedTip){S.autoSavedTip=1;toast('已自动存档','每季度自动保存到「本局自动」','blue')}
   }
  }catch(e){}
@@ -5878,7 +5996,7 @@ function doSaveGame(slot){
  if(saveGame(slot)){
   toast('已保存','存档 '+slot,'good');
   renderSaveModal(SAVE_MODE);
-  const cb=$('#btnContinue');if(cb)cb.style.display='';
+  refreshContinueButton();
  } else toast('保存失败','存储空间可能已满','warn');
 }
 function doLoadGame(slot){
@@ -5890,7 +6008,7 @@ function doDeleteSave(slot){
  if(!confirm('删除这份存档？'))return;
  deleteSave(slot);
  renderSaveModal(SAVE_MODE);
- const cb=$('#btnContinue');if(cb)cb.style.display=hasSave(SAVE_AUTO)?'':'none';
+ refreshContinueButton();
 }
 function cardNationOk(g){return noLimit()||!g.nat||g.nat===S.nation}
 function cardBanned(id){const u=(S.gpuBan||{})[id];return !noLimit()&&u!=null&&num(u,0)>S.day}
@@ -9193,7 +9311,7 @@ function buildPlant(mw){
  S.powerBuild=(S.powerBuild||[]).concat([{kind:'plant',mw,done,capex,opex:powerPrice()*PLANT_PRICE_MUL,uid:'pw'+(num(S.pwSeq,0)+1)}]);
  S.pwSeq=num(S.pwSeq,0)+1;
  toast('电站动工',`${mw} MW · ${wait} 天后投产 · 长期电价最低`,'blue');
- addNews('me','自建电站动工',`${S.name} 开工自建 ${mw} MW 电站：两年多以后，你会拥有全场最便宜的电。`,1);
+ addNews('me','自建电站动工',`${S.name} 开工自建 ${mw} MW 电站：${wait?`预计 ${wait} 天后投产。`:'将在下一次游戏结算时投产。'}`,1);
  SFX.ok();renderOps();renderHUD();if($('#powerModal').classList.contains('on'))renderPowerModal();
 }
 /* 每天结算：在建项目到期转容量；缺电时给一次告警 */
@@ -9213,9 +9331,9 @@ function powerTick(days){
  S.powerBuild=S.powerBuild.filter(b=>!b.on);
  if(changed){renderOps();renderHUD()}
 }
-/* ── 长期购电协议（PPA）：一次性签约费换来 5 年锁价，不再有短期租赁 ── */
-const PPA_YEARS=4;                          /* 承诺期：5 年 */
-/* 签约费统一读 POWER_CAPEX.ppa，不再单独定义（原来两处重复，改一处会不同步）*/const PPA_PRICE_MUL=0.62;                   /* 长期电价：比普通电价低 18% */
+/* ── 长期购电协议（PPA）：一次性签约费换来固定年限锁价，不再有短期租赁 ── */
+const PPA_YEARS=4;                          /* 承诺期（年） */
+/* 签约费统一读 POWER_CAPEX.ppa，不再单独定义（原来两处重复，改一处会不同步）*/const PPA_PRICE_MUL=0.62;                   /* 长期电价相对于签约时基准价的倍率 */
 function ppaCapex(mw){return fin(num(mw,0)*POWER_CAPEX.ppa,0)}
 function ppaWaitDays(mw){return Math.round(clamp(20+num(mw,0)/10,20,120))}   /* 需求越大，线路与配电改造越久 */
 function ppaCommitDays(){return PPA_YEARS*365}
@@ -9283,15 +9401,15 @@ function renderPowerModal(){
   <br>零售供电 ${RETAIL_TIERS[0].wait}–${RETAIL_TIERS[RETAIL_TIERS.length-1].wait} 天（最快，但单位最贵）· 并网排队 <b>${gridWaitDays()} 天</b>（${S.nation==='cn'?'中国：审批快、电价低':'美国：并网是真正的瓶颈'}）· 燃气轮机 ${turbineWaitDays()} 天（最多 6 台）· 自建电站 ${plantWaitDays()} 天（长期最便宜）。</div>
  <div class="dc-row"><div class="dc-head"><b style="color:var(--acc)">零售供电协议</b><span class="dc-pct">1 · 5 · 10 · 25 MW</span></div>
   <div class="dc-meta">${RETAIL_TIERS.map(t=>`${t.mw}MW $${t.per.toFixed(2)}亿/MW`).join(' · ')} · ${RETAIL_TIERS[0].wait}–${RETAIL_TIERS[RETAIL_TIERS.length-1].wait} 天后送电 · 度电 ×${RETAIL_OP_MUL}</div>
-  <div class="dc-desc">配电侧的小额供电：规模越大单位投资越低（配电改造与备用容量的固定成本被摊薄），但仍然比并网贵——你多付的那部分买的是「不用排两年队」。</div>
+  <div class="dc-desc">配电侧的小额供电：规模越大单位投资越低（配电改造与备用容量的固定成本被摊薄），但仍然比并网贵——适合想更快补充少量容量的实验室。</div>
   <div class="dc-act">${RETAIL_TIERS.map(t=>`<button class="mini-btn dim" onclick="buyRetail(${t.mw})">签 ${t.mw} MW · $${retailCapex(t.mw).toFixed(2)} 亿（${t.wait} 天）</button>`).join('')}</div></div>
  <div class="dc-row"><div class="dc-head"><b style="color:var(--blue)">并网增容</b><span class="dc-pct">200 / 500 / 1000 MW</span></div>
   <div class="dc-meta">$${POWER_CAPEX.grid} 亿 / MW · ${gridWaitDays()} 天后送电</div>
-  <div class="dc-desc">最便宜的正规路径，但要在电网的队里等 —— 美国这一等常常就是两年。</div>
+  <div class="dc-desc">一次性扩容费用较低，但要排队。具体送电时间看各档申请按钮。</div>
   <div class="dc-act"><button class="mini-btn dim" onclick="applyGrid(200)">申请 200 MW（${gridWaitFor(200)} 天）</button><button class="mini-btn dim" onclick="applyGrid(500)">申请 500 MW（${gridWaitFor(500)} 天）</button><button class="mini-btn dim" onclick="applyGrid(1000)">申请 1000 MW（${gridWaitFor(1000)} 天）</button></div></div>
  <div class="dc-row"><div class="dc-head"><b style="color:var(--blue)">长期购电协议（PPA）</b><span class="dc-pct">50 · 150 · 400 MW</span></div>
   <div class="dc-meta">签约费 $${POWER_CAPEX.ppa.toFixed(2)} 亿 / MW · ${ppaWaitDays(50)}–${ppaWaitDays(400)} 天后送电（需求越大、线路改造越久）· 电价锁定 ×${PPA_PRICE_MUL} · 承诺 ${PPA_YEARS} 年</div>
-  <div class="dc-desc">签的是长期合同：一次性签约费换来 5 年锁价（比普通电价便宜 18%），但承诺期内的电你必须照付，提前解约要赔违约金。</div>
+  <div class="dc-desc">签的是长期合同：一次性签约费换来 ${PPA_YEARS} 年锁价（比签约时基准价低 ${Math.round((1-PPA_PRICE_MUL)*100)}%），但承诺期内的电你必须照付，提前解约要赔违约金。</div>
   <div class="dc-act"><button class="mini-btn dim" onclick="buyPPA(50)">签约 50 MW（${ppaWaitDays(50)} 天）</button><button class="mini-btn dim" onclick="buyPPA(150)">签约 150 MW（${ppaWaitDays(150)} 天）</button><button class="mini-btn dim" onclick="buyPPA(400)">签约 400 MW（${ppaWaitDays(400)} 天）</button></div></div>
  <div class="dc-row"><div class="dc-head"><b style="color:var(--amber)">燃气轮机</b><span class="dc-pct">已建 ${num(S.turbines,0)}/6</span></div>
   <div class="dc-meta">$${POWER_CAPEX.gas} 亿 / MW · ${turbineWaitDays()} 天后并机 · 燃料 ×${GAS_PRICE_MUL}</div>
@@ -9299,11 +9417,11 @@ function renderPowerModal(){
   <div class="dc-act"><button class="mini-btn dim" onclick="buyTurbine(100)">订购 100 MW · $${(100*POWER_CAPEX.gas).toFixed(0)} 亿</button><button class="mini-btn dim" onclick="buyTurbine(300)">订购 300 MW · $${(300*POWER_CAPEX.gas).toFixed(0)} 亿</button></div></div>
  <div class="dc-row"><div class="dc-head"><b style="color:var(--acc)">自建电站</b><span class="dc-pct">${plantWaitDays()} 天</span></div>
   <div class="dc-meta">$${POWER_CAPEX.plant} 亿 / MW · 长期电价 ×${PLANT_PRICE_MUL}</div>
-  <div class="dc-desc">两年多以后，你会拥有整条街最便宜的电 —— 前提是你还活着。</div>
+  <div class="dc-desc">${S.sandbox?'沙盒模式：关闭弹窗后，在下一次游戏结算时投产。':`预计 ${plantWaitDays()} 天后投产，适合长期扩张。`}</div>
   <div class="dc-desc" style="margin-top:6px">已投产数据中心 <b>${dcCount()}</b> 座：合计专属电力 <b>${Math.round(dcBonus().mw)}</b> MW，并抬升语料上限（×${dcWebMul().toFixed(2)}）与合成产能（×${dcSynMul().toFixed(2)}）。${dcBuilding().length?('另有 '+dcBuilding().length+' 座在建。'):''}</div>
   <div class="dc-act"><button class="mini-btn dim" onclick="buildPlant(100)">开工 100 MW · $${(100*POWER_CAPEX.plant).toFixed(0)} 亿</button><button class="mini-btn dim" onclick="buildPlant(300)">开工 300 MW · $${(300*POWER_CAPEX.plant).toFixed(0)} 亿</button><button class="mini-btn dim" onclick="buildPlant(600)">开工 600 MW · $${(600*POWER_CAPEX.plant).toFixed(0)} 亿</button></div></div>
   <div class="card" style="margin-top:14px"><h4>在建电源 <span class="tag">${builds.length} 项</span></h4>${rows}</div>
-  <div class="card" style="margin-top:12px"><h4>在运电源 <span class="tag">${plants.length} 项 · ${Math.round(powerCapMW())} MW</span></h4>${plants.length?plants.map((b,PLI)=>{const pwId=String(b.uid!=null?b.uid:PLI);return `<div class="inv-row"><div class="in"><b>${pwName(b.kind)}</b><span>${Math.round(num(b.mw,0))} MW · 电价 ×${(num(b.opex,0)/Math.max(.001,powerPrice())).toFixed(2)}${b.until?` · 承诺期至 ${fmtD(num(b.until,0))}（还剩 ${Math.max(0,Math.round(num(b.until,0)-S.day))} 天）`:''}</span></div>${b.kind==='ppa'?`<div class="iv"><button class="mini-btn dim" onclick="cancelPPA('${pwId}')">解约 · 赔 $${ppaBreakFee(b).toFixed(1)} 亿</button></div>`:''}</div>`}).join(''):'<div class="empty-tip" style="padding:10px 0">还没有投产的电源</div>'}</div>`;
+  <div class="card" style="margin-top:12px"><h4>在运电源 <span class="tag">${plants.length} 项 · ${Math.round(powerCapMW())} MW</span></h4>${plants.length?plants.map((b,PLI)=>{const pwId=String(b.uid!=null?b.uid:PLI);return `<div class="inv-row"><div class="in"><b>${pwName(b.kind)}</b><span>${Math.round(num(b.mw,0))} MW · 电价 ×${(num(b.opex,0)/Math.max(.001,powerPrice())).toFixed(2)}${b.until?` · 承诺期至 ${fmtD(num(b.until,0))}（还剩 ${Math.max(0,Math.round(num(b.until,0)-S.day))} 天）`:''}</span></div>${b.kind==='ppa'&&!b.wd?`<div class="iv"><button class="mini-btn dim" onclick="cancelPPA('${pwId}')">解约 · 赔 $${ppaBreakFee(b).toFixed(1)} 亿</button></div>`:''}</div>`}).join(''):'<div class="empty-tip" style="padding:10px 0">还没有投产的电源</div>'}</div>`;
 }
 /* 2026-10：电力摘要（纯函数）—— 从 renderPowerCard 抽出，供 05「基础设施建设 · 电力」目录复用。
    01 经略页的 #powerCard 已移除，电力相关全部集中在 05。 */
@@ -13236,6 +13354,7 @@ function setHUDPhase(){
  el.onclick=function(){try{openPhasePanel()}catch(e){}};
 }
 function renderHUD(){
+ if(!document.body.classList.contains('sx-playing')){document.body.classList.add('sx-playing');const sxTheme=$('#btnTheme'),actions=$('.hud-right');if(sxTheme&&actions)actions.insertBefore(sxTheme,$('#btnSettings'));}
  $('#hDate').textContent=fmtD(S.day)+' · W'+Math.floor(S.day/7)+(S.day>=END_DAY?' ∞':'');
  const els=document.querySelectorAll('[data-hud="money"]');
  const txt=S.sandbox?'$ ∞':fmtMoney(S.cash);
@@ -13252,6 +13371,8 @@ function renderHUD(){
  setHud('gpu',gpuCount().toLocaleString());
  renderPowerCard();
  setHud('power',`<span title="已建成容量 / 集群电力需求，单位 MW">${fmtMW(powerCapMW())}<small>/${fmtMW(powerNeedMW())} MW</small></span> <small style="margin-left:2px;color:${powerSupplyMul()<0.999?"var(--warn)":"var(--dim2)"}" title="集群可用算力比例，受装机容量与供电品质共同影响。">供电 ${powerScorePct()}%</small>${powerRawDeficit()>0?' <small style="color:var(--warn)">缺 '+fmtMW(powerNeedMW()-powerCapMW())+' MW</small>':(powerSupplyMul()<0.999?' <small>品质折损</small>':'')}`,true);
+ const sxPower=$('[data-sx-compact="power"]'),sxCap=powerCapMW(),sxNeed=powerNeedMW();
+ if(sxPower){const value=fmtMW(sxCap)+'/'+fmtMW(sxNeed);if(sxPower.textContent!==value)sxPower.textContent=value;sxPower.title='容量 '+fmtMW(sxCap)+' MW / 需求 '+fmtMW(sxNeed)+' MW';sxPower.closest('.sx-metric').classList.toggle('sx-low',sxCap<sxNeed||powerSupplyMul()<.999);}
  setHud('infl',S.influence);
  try{refreshPowerSummary()}catch(e){}
  $('#endlessBadge').style.display=S.endless?'':'none';
@@ -13352,13 +13473,14 @@ try{
  const _bl=$('#btnLoad');if(_bl)_bl.onclick=function(){openSaveModal('load')};
  const _bc=$('#btnContinue');
  if(_bc){
-  if(hasSave(SAVE_AUTO))_bc.style.display='';
-  _bc.onclick=function(){if(hasSave(SAVE_AUTO))loadGame(SAVE_AUTO);else toast('没有自动存档','先开一局，每季度会自动保存','warn')};
+  refreshContinueButton();
+  _bc.onclick=continueLatestGame;
  }
 }catch(e){}
 /* ═══════════ 弹层与操作 ═══════════ */
 /* ═══ 更新日志（2026-10 新增）═══ */
 const CHANGELOG=[
+ {v:"v0.4.29",d:"2026-12-03",t:"手机布局与操作反馈",items:["手机底部弹层保留游戏背景，内页独立滚动。","主要资源常驻，底栏可回看最近操作。","修正电力合同说明与继续游戏的选档。"]},
  {v:'v0.4.28',d:'2026-12-03',t:'电力扩容与界面交互优化',items:[
   '合并开局容量、传统电源与世界基建供电；保留投产电源及其合同电价',
   '区分装机缺口与供电品质折损，实时更新电力页、顶栏和月电费估算',
@@ -14386,7 +14508,7 @@ try{renderDataCard();renderDcMigrate()}catch(e){}
 /* ═══ 新增：屏幕自适应 —— 页面永远贴着屏幕边框 ═══
    1) 把 #pages 吸附回整页位置（解决浏览器缩放/浏览器 UI 收起导致页宽变化后卡在"两页之间"）
    2) 把文档级横向偏移一律归零（解决整页被顶宽后停在偏移状态、左右被裁） */
-let fitTimer=null,navLock=0;
+let fitTimer=null,navTimer=null,navLock=0;
 function fitScreen(){
  if(Date.now()<navLock)return;   // 分页动画进行中，别去和它抢滚动位置
  try{
@@ -14428,15 +14550,111 @@ const PAGE_MAX=4;   /* 五页：经略 / 研究 / 竞争 / 市场 / 世界（202
 function goPage(i){
  const w=pagesEl.clientWidth||1;
  const cur=clamp(Math.round(pagesEl.scrollLeft/w),0,PAGE_MAX);
- navLock=Date.now()+800;
- if(i===cur)return;
- if(Math.abs(i-cur)>1){
-  try{pagesEl.scrollTo({left:i*w,behavior:'instant'})}catch(e){pagesEl.scrollLeft=i*w}
- }else{
-  pagesEl.scrollTo({left:i*w,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- }
- setTimeout(()=>{navLock=0;fitScreen()},700);
+ const target=i*w;
+ if(i===cur&&Math.abs(pagesEl.scrollLeft-target)<1)return;
+ if(navTimer)clearTimeout(navTimer);
+ if(fitTimer)clearTimeout(fitTimer);
+ const compact=window.matchMedia('(max-width:760px), (max-height:520px) and (orientation:landscape) and (pointer:coarse)').matches;
+ const instant=compact||Math.abs(i-cur)>1||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ms=instant?100:700;
+ navLock=Date.now()+ms+50;
+ try{pagesEl.scrollTo({left:target,behavior:instant?'instant':'smooth'})}catch(e){pagesEl.scrollLeft=target}
+ navTimer=setTimeout(()=>{navLock=0;fitScreen()},ms);
 }
+
+/* v0.4.29: current result plus session history. UI only, no gameplay/save mutations. */
+const SX_FEEDBACK=[];
+let sxLastFocus=null,sxActiveDialog=null;
+const SX_DIALOG_ICONS={"powerModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13 2L4 14h7l-1 8 10-12h-7z\"/></svg>", "trainModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 3h6 M10 3v6l-6 9a2 2 0 001.7 3h12.6a2 2 0 001.7-3l-6-9V3 M7 14h10\"/></svg>", "infraModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6h12v12H6z M9 9h6v6H9z M9 3v3m6-3v3 M9 18v3m6-3v3 M3 9h3m-3 6h3 M18 9h3m-3 6h3\"/></svg>", "dataModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 7v10c0 2 3.6 4 8 4s8-2 8-4V7 M4 12c0 2 3.6 4 8 4s8-2 8-4 M20 7a8 4 0 11-16 0 8 4 0 0116 0z\"/></svg>", "hireModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 20v-2a4 4 0 014-4h8a4 4 0 014 4v2 M16 8a4 4 0 11-8 0 4 4 0 018 0z\"/></svg>", "saveModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 3h13l3 3v15H4z M8 3v6h8V3 M8 21v-7h8v7\"/></svg>", "negModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 19h18 M4 15l5-5 4 3 6-8 M15 5h4v4\"/></svg>", "finModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 6h16v12H4z M7 9h1m8 6h1 M14 12a2 2 0 11-4 0 2 2 0 014 0z\"/></svg>", "phaseModal": "<svg class=\"sx-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 20h16 M5 20v-7h4v7 M10 20V9h4v11 M15 20V4h4v16\"/></svg>"};
+function sxRecordFeedback(title,body,kind){
+ const row={title,body,kind:kind==='warn'?'warn':'good'};
+ const prev=SX_FEEDBACK[0];
+ if(!prev||prev.title!==title||prev.body!==body){SX_FEEDBACK.unshift(row);if(SX_FEEDBACK.length>12)SX_FEEDBACK.pop();}
+ const dock=$('#sxFeedback'),latest=$('#sxFeedbackLatest');
+ if(!dock||!latest)return;
+ dock.hidden=false;dock.dataset.kind=row.kind;
+ const display=[title,body].filter(Boolean).join(' · ');if(latest.textContent!==display)latest.textContent=display;
+ const mask=topGameModal();
+ if(mask)sxShowDialogResult(mask,row);
+ if(!$('#sxFeedbackHistory').hidden)sxRenderHistory();
+}
+function sxShowDialogResult(mask,row){
+ const dialog=mask.querySelector('.modal'),h=dialog?.querySelector('.modal-h');
+ if(!h)return;
+ let box=h.querySelector('.sx-dialog-result');
+ if(!box){
+  box=document.createElement('div');box.className='sx-dialog-result';box.setAttribute('role','status');h.appendChild(box);
+ }
+ const msg=[row.title,row.body].filter(Boolean).join(' · ');
+ mask._sxResult=row;box.dataset.kind=row.kind;if(box.textContent!==msg)box.textContent=msg;
+}
+function sxRenderHistory(){
+ const list=$('#sxFeedbackList');
+ if(!list)return;
+ list.replaceChildren(...SX_FEEDBACK.map(row=>{
+  const li=document.createElement('li'),strong=document.createElement('strong');
+  strong.textContent=row.title;li.dataset.kind=row.kind;li.append(strong);
+  if(row.body){const body=document.createElement('span');body.textContent=row.body;li.append(body);}
+  return li;
+ }));
+}
+function sxSetHistory(open){
+ const history=$('#sxFeedbackHistory'),b=$('#sxFeedbackButton');
+ if(!history||!b)return;
+ history.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)sxRenderHistory();
+}
+function sxSyncDialogs(){
+ const active=topGameModal();
+ if(active!==sxActiveDialog){
+  if(!sxActiveDialog&&active){
+   sxLastFocus=document.activeElement;
+   sxSetHistory(false);
+   const more=$('#sxMobileDetails');if(more)more.open=false;
+  }
+  if(sxActiveDialog){
+   sxActiveDialog._sxResult=null;
+   sxActiveDialog.querySelector('.sx-dialog-result')?.remove();
+  }
+  const wasOpen=!!sxActiveDialog;sxActiveDialog=active;
+  if(active&&!active.contains(document.activeElement)){const target=active.querySelector('.modal-x:not([disabled]),button:not([disabled])');target?.focus({preventScroll:true});}
+  if(wasOpen&&!active&&sxLastFocus?.isConnected)sxLastFocus.focus({preventScroll:true});
+  if(!active)sxLastFocus=null;
+ }
+ if(!active)return;
+ const dialog=active.querySelector('.modal'),h=dialog?.querySelector('.modal-h'),title=h?.querySelector('h3');
+ if(!dialog)return;
+ dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');
+ if(title){
+  if(!title.id)title.id='sx-title-'+active.id;
+  dialog.setAttribute('aria-labelledby',title.id);
+  const icon=SX_DIALOG_ICONS[active.id];
+  if(icon&&!title.querySelector('svg'))title.insertAdjacentHTML('afterbegin',icon);
+ }
+ dialog.querySelectorAll('.modal-x').forEach(x=>x.setAttribute('aria-label','关闭弹窗'));
+ if(active._sxResult&&h&&!h.querySelector('.sx-dialog-result'))sxShowDialogResult(active,active._sxResult);
+}
+$('#sxFeedbackButton')?.addEventListener('click',()=>sxSetHistory($('#sxFeedbackHistory').hidden));
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest?.('#sxFeedback'))sxSetHistory(false);
+ const more=$('#sxMobileDetails');if(more?.open&&!e.target.closest?.('#sxMobileDetails'))more.open=false;
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('#sxFeedbackHistory').hidden){sxSetHistory(false);$('#sxFeedbackButton').focus({preventScroll:true});}
+ if(e.key!=='Tab')return;
+ const dialog=topGameModal()?.querySelector('.modal');
+ if(!dialog)return;
+ const items=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex="0"]')].filter(x=>x.getClientRects().length);
+ if(!items.length)return;
+ const first=items[0],end=items[items.length-1];
+ if(!dialog.contains(document.activeElement)||(e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===end)){
+  e.preventDefault();(e.shiftKey?end:first).focus({preventScroll:true});
+ }
+});
+if(window.MutationObserver){
+ const mo=new MutationObserver(sxSyncDialogs);
+ document.querySelectorAll('.modal-mask').forEach(m=>mo.observe(m,{attributes:true,attributeFilter:['class'],childList:true,subtree:true}));
+}
+
 let lastPg=0;
 pagesEl.addEventListener('scroll',()=>{scheduleFit();const i=clamp(Math.round(pagesEl.scrollLeft/pagesEl.clientWidth),0,PAGE_MAX);
  $$('#pager button').forEach((b,j)=>{
